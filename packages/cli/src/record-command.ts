@@ -34,6 +34,15 @@ type Invocation = {
 
 const MAX_ERROR_LENGTH = 500;
 
+/** Writes the events of one command, which share the same run. */
+export function eventWriter(context: CommandContext, dir: string): Session["writeEvent"] {
+  const run = context.newRunId();
+  return async (event) => {
+    const written = await appendEvent(dir, { ...event, run, source: "cli" }, { now: context.now });
+    if (!written.ok) throw new Error(written.problem.message);
+  };
+}
+
 /** Runs a command that writes: it holds the project lock and records start and end in the log. */
 export async function recordCommand(
   context: CommandContext,
@@ -44,11 +53,7 @@ export async function recordCommand(
   const locked = await lockProject(dir);
   if (!locked.ok) return stopped(EXIT.busy, locked.problem);
   const lock = locked.value;
-  const run = context.newRunId();
-  const writeEvent: Session["writeEvent"] = async (event) => {
-    const written = await appendEvent(dir, { ...event, run, source: "cli" }, { now });
-    if (!written.ok) throw new Error(written.problem.message);
-  };
+  const writeEvent = eventWriter(context, dir);
   const start = now().getTime();
   const end = (exitCode: number): Promise<void> => {
     const durationMs = now().getTime() - start;

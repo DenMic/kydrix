@@ -1,6 +1,8 @@
 import { parseArgs } from "node:util";
 import { EXIT, stopped, type Command, type CommandContext, type CommandResult } from "./command.js";
+import { buildCommand } from "./commands/build.js";
 import { confirmCommand } from "./commands/confirm.js";
+import { devCommand } from "./commands/dev.js";
 import { docsCheckCommand } from "./commands/docs-check.js";
 import { initCommand } from "./commands/init.js";
 import { reopenCommand } from "./commands/reopen.js";
@@ -14,6 +16,8 @@ const COMMANDS: readonly Command[] = [
   statusCommand,
   docsCheckCommand,
   testsCheckCommand,
+  devCommand,
+  buildCommand,
   confirmCommand,
   reopenCommand,
 ];

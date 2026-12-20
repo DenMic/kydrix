@@ -14,6 +14,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./entity": {
+      "types": "./dist/entity.d.ts",
+      "default": "./dist/entity.js"
     }
   },
   "files": [
@@ -24,6 +28,7 @@
     "node": ">=22.22.0"
   },
   "dependencies": {
-    "@kydrix/core": "workspace:*"
+    "@kydrix/core": "workspace:*",
+    "zod": "^4.6.7"
   }
 }

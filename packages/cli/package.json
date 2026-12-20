@@ -33,7 +33,8 @@
     "@kydrix/runner": "workspace:*",
     "@kydrix/tdl": "workspace:*",
     "@kydrix/ui": "workspace:*",
-    "@kydrix/vite-plugin": "workspace:*"
+    "@kydrix/vite-plugin": "workspace:*",
+    "zod": "^4.6.7"
   },
   "bin": {
     "kydrix": "./dist/bin.js"

@@ -5,3 +5,7 @@ playwright-report/
 test-results/
 .changeset/*.md
 CHANGELOG.md
+build/
+.react-router/
+.kydrix/
+.e2e/
