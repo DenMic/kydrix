@@ -9,6 +9,7 @@ export default defineConfig(
     "**/build/",
     ".e2e/",
     "**/.react-router/",
+    "**/.kydrix/",
     "packages/cli/templates/",
     "playwright-report/",
     "test-results/",

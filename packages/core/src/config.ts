@@ -13,6 +13,10 @@ export const configSchema = z.strictObject({
   test: z
     .strictObject({
       browsers: z.array(z.enum(BROWSERS)).min(1).default(["chromium"]),
+      /** How long a step waits for the page before it fails. */
+      timeoutMs: z.int().min(100).max(60_000).default(5000),
+      /** A failed test runs again only to find out whether it is flaky. */
+      retries: z.int().min(0).max(5).default(2),
       /** Language of keywords and verbs in the .tdl tests. English is always accepted. */
       language: z.enum(["en", "it"]).default("en"),
     })

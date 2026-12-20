@@ -1489,6 +1489,9 @@
                 "RUN_ASSERTION_FAILED",
                 "RUN_MISSING_ELEMENT",
                 "RUN_FLAKY",
+                "RUN_STEP_NOT_SUPPORTED",
+                "RUN_BROWSER_MISSING",
+                "RUN_REPORT_MISSING",
                 "RUN_APP_NOT_STARTED"
               ]
             },

@@ -41,7 +41,15 @@ export {
   type Phase,
   type TestResult,
 } from "./identifiers.js";
+export { projectFiles } from "./project-files.js";
 export { ifExists } from "./file-system.js";
+export {
+  reportSchema,
+  worstResult,
+  type Report,
+  type TestReport,
+  type TestRun,
+} from "./report-schema.js";
 export { fail, ok, type Problem, type Result } from "./result.js";
 export { lockProject, readConfirmations, readState, type ProjectLock } from "./state-file.js";
 export {

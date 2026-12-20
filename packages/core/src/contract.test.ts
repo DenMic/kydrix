@@ -4,6 +4,7 @@ import { z } from "zod";
 import { parseEventLine } from "./event-log.js";
 import { confirmationsSchema } from "./confirmations-schema.js";
 import { eventSchema } from "./event-schema.js";
+import { reportSchema } from "./report-schema.js";
 import { stateSchema } from "./state-schema.js";
 
 const fixture = (path: string): string =>
@@ -39,6 +40,7 @@ test.each([
   ["state", stateSchema],
   ["confirmations", confirmationsSchema],
   ["event", eventSchema],
+  ["report", reportSchema],
 ])("the JSON Schema of %s is up to date", async (name, schema) => {
   const json = `${JSON.stringify(z.toJSONSchema(schema), null, 2)}\n`;
   await expect(json).toMatchFileSnapshot(`../schemas/${name}.schema.json`);

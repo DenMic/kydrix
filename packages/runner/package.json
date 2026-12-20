@@ -26,6 +26,8 @@
   "dependencies": {
     "@kydrix/core": "workspace:*",
     "@kydrix/data": "workspace:*",
-    "@kydrix/tdl": "workspace:*"
+    "@kydrix/tdl": "workspace:*",
+    "@playwright/test": "1.66.1",
+    "zod": "^4.6.7"
   }
 }

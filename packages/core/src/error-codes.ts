@@ -55,6 +55,9 @@ export const ERROR_CODES = {
   RUN_ASSERTION_FAILED: "A verification step is false.",
   RUN_MISSING_ELEMENT: "No element has the expected data-kydrix value.",
   RUN_FLAKY: "A test both failed and passed.",
+  RUN_STEP_NOT_SUPPORTED: "The runner cannot perform a step.",
+  RUN_BROWSER_MISSING: "The browser of the tests is not installed.",
+  RUN_REPORT_MISSING: "The tests have not been run yet.",
   RUN_APP_NOT_STARTED: "The app did not start.",
 } as const;
 

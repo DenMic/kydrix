@@ -7,6 +7,10 @@ type ProjectFiles = {
   readonly events: string;
   readonly lock: string;
   readonly eventsLock: string;
+  /** Folder with the screenshots of the last run. */
+  readonly report: string;
+  readonly reportData: string;
+  readonly reportPage: string;
 };
 
 /** Paths of the files in .kydrix/ shared by the CLI, the hooks and the visual suite. */
@@ -19,5 +23,8 @@ export function projectFiles(projectDir: string): ProjectFiles {
     events: join(directory, "events.log"),
     lock: join(directory, "lock"),
     eventsLock: join(directory, "events.lock"),
+    report: join(directory, "report"),
+    reportData: join(directory, "report", "latest.json"),
+    reportPage: join(directory, "report", "index.html"),
   };
 }
