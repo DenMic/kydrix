@@ -11,8 +11,12 @@ export const configSchema = z.strictObject({
     .regex(/^[a-z]{2,3}(-[A-Z]{2})?$/, 'must be a language code such as "en" or "pt-BR"')
     .default("en"),
   test: z
-    .strictObject({ browsers: z.array(z.enum(BROWSERS)).min(1).default(["chromium"]) })
-    .default({ browsers: ["chromium"] }),
+    .strictObject({
+      browsers: z.array(z.enum(BROWSERS)).min(1).default(["chromium"]),
+      /** Language of keywords and verbs in the .tdl tests. English is always accepted. */
+      language: z.enum(["en", "it"]).default("en"),
+    })
+    .prefault({}),
 });
 
 /** What the user writes in kydrix.config.ts. */

@@ -5,6 +5,7 @@ export {
   NO_CONFIRMATIONS,
   type Confirmations,
 } from "./confirmations-schema.js";
+export { closest } from "./docs/closest.js";
 export { checkDocs, type CheckOptions } from "./docs/check-docs.js";
 export { findTerm, type Term, type TermType } from "./docs/lexicon.js";
 export { blockText, type TextBlock } from "./docs/markdown.js";
@@ -40,6 +41,7 @@ export {
   type Phase,
   type TestResult,
 } from "./identifiers.js";
+export { ifExists } from "./file-system.js";
 export { fail, ok, type Problem, type Result } from "./result.js";
 export { lockProject, readConfirmations, readState, type ProjectLock } from "./state-file.js";
 export {

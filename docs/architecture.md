@@ -32,7 +32,7 @@ The CLI, the hooks and the visual suite share the files in `.kydrix/`. Their for
 
 Event types and error codes are closed lists in `event-schema.ts` and `error-codes.ts`. The JSON Schema cannot express one rule, checked only by `core`: the project phase is the lowest phase among the requirements.
 
-The format of the project documentation is described in [documentation-format.md](documentation-format.md).
+The format of the project documentation is described in [documentation-format.md](documentation-format.md), and the language of the tests in [lexical-tests.md](lexical-tests.md).
 
 ## Command line
 
