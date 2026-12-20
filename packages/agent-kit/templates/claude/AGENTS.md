@@ -14,6 +14,8 @@ This site is built with Kydrix, a layer on top of Vite, React and React Router. 
 10. Never change the ID of an existing requirement or test.
 11. If a request has no requirement, propose the requirement first and wait for the person to confirm it.
 
-Only the person confirms. Show them the text, wait for a clear yes to that text, then run `npx kydrix confirm <ID>`: Claude Code asks them once more.
+Only the person confirms. Show them the text, wait for a clear yes to that text, then run `npx kydrix confirm <ID>`, with all the IDs of that text in one command: Claude Code asks them once more.
+
+Run each `npx kydrix` command alone, from the folder of the project, without `cd`, pipes or other commands in the same line: only then it needs no permission.
 
 Hooks in `.claude/settings.json` enforce these rules: a write out of phase is blocked, and the message says what to do. Never try to get around a block. If every write is blocked because `node_modules/kydrix` is missing, ask the person to run `npm install`.

@@ -70,6 +70,8 @@ The list is closed. `"value"` is free text, `field` is a field of the entity in 
 | `I see 1 "element"`                                                                   | `vedo 1 "element"`                                                                | THEN              |
 | `I wait for the text "text"`                                                          | `attendo il testo "text"`                                                         | GIVEN, WHEN, THEN |
 
+The number can be 0: `there are 0 "Message"` proves that nothing was saved, and `I see 0 "Send"` that the button is no longer in the page.
+
 ## Checking and confirming
 
 `kydrix tests check` is the gate of phase 2. It needs no browser. It is green when:
@@ -77,7 +79,7 @@ The list is closed. `"value"` is free text, `field` is a field of the entity in 
 - every ID is unique and has the format `T-<AREA>-<NN>`;
 - every acceptance criterion of the requirements that passed phase 1 has at least one test;
 - every term is in the lexicon with the right type, and every step matches a verb;
-- a person has confirmed every test with `kydrix confirm <ID>`, and no test has changed since.
+- a person has confirmed every test with `kydrix confirm <ID>`, which accepts many IDs, and no test has changed since.
 
 Then the requirements move to phase 3. The command also says which tests are red because the app does not contain a page or an element they use. When the app already contains everything a test uses, only running the test can tell, and the command says so.
 

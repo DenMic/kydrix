@@ -94,6 +94,15 @@ test("a test is not called red when the app already has what it uses", async () 
   expect(await requirement()).toEqual({ phase: 3, tests: ALL });
 });
 
+test("one command confirms many tests, and stops at the first that is not valid", async () => {
+  await runAll(`confirm ${ID}`, "docs check", "confirm T-CONT-01 T-CONT-02");
+  const errors = (await run("tests check")).errors.map(({ message }) => message);
+  expect(errors).toEqual([expect.stringContaining("T-CONT-03")]);
+  expect(await codes("confirm T-CONT-09 T-CONT-03")).toEqual(["TDL_UNKNOWN_TEST"]);
+  expect(await codes("tests check")).toEqual(["TDL_NOT_CONFIRMED"]);
+  await runAll("confirm T-CONT-03", "tests check");
+});
+
 test("a wrong test cannot be confirmed", async () => {
   await edit(TESTS, "I press the button", "I squeeze the button");
   expect(await codes("confirm T-CONT-01")).toEqual(["TDL_UNKNOWN_VERB"]);
