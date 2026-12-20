@@ -1,0 +1,93 @@
+# Kydrix
+
+A framework for building websites with an AI, guided by someone who describes in plain words what they want.
+
+Kydrix is not a new rendering engine: it is a layer on top of **Vite + React** with TypeScript, **React Router** and **Zod**. It adds what vibecoding lacks: a fixed workflow (documentation, tests, code, verification), the guards that enforce it, and a kit for AI agents.
+
+> **Status: in design.** This repository contains only the foundations, and the package is not published. The commands and examples below describe the intended behavior.
+
+## Why
+
+AI writes code quickly, but without a stable reference the project drifts and requirements get lost. In Kydrix the documentation is the source of truth, and the tests are the contract the code must honor. Requirement, test, code and result are linked by an identifier, for example `REQ-CONT-01`.
+
+## The 4-phase workflow
+
+Each phase ends with an automatic check (gate): you move on to the next one only when it is green.
+
+| Phase            | What it produces                     | Folder            | Gate                 |
+| ---------------- | ------------------------------------ | ----------------- | -------------------- |
+| 1. Documentation | vision, lexicon, pages, requirements | `docs/`           | `kydrix docs check`  |
+| 2. Lexical tests | `.tdl` tests written as sentences    | `tests/lexical/`  | `kydrix tests check` |
+| 3. Development   | pages, components, data, actions     | `app/`            | `kydrix build`       |
+| 4. Verification  | results and requirement coverage     | `.kydrix/report/` | `kydrix verify`      |
+
+If a test fails, you go back to development. If a requirement is wrong, you go back to the documentation.
+
+## Quick start (planned)
+
+```bash
+npx kydrix init my-site
+cd my-site
+npx kydrix status
+```
+
+`init` creates the project structure, the rules for the AI (`AGENTS.md`) and the kit for the chosen agent: Claude Code by default, Cursor or Copilot with `--agent`.
+
+## Lexical tests
+
+A test reads like a specification and runs in the browser with Playwright:
+
+```text
+TEST T-CONT-02 "Invalid email"
+  COVERS REQ-CONT-01 criterion 2
+  AS Visitor
+  GIVEN I open the page "Contacts"
+  WHEN I type "mario@" in the field "Email"
+  AND I press the button "Send"
+  THEN I see the text "Enter a valid email"
+```
+
+Quoted terms that are not input values must exist in the project lexicon. In the code, elements are found through the `data-kydrix` attribute. Keywords are in English, with Italian aliases that can be enabled in the configuration.
+
+## Main commands
+
+| Command                 | What it does                                                        |
+| ----------------------- | ------------------------------------------------------------------- |
+| `kydrix init <name>`    | creates a project                                                   |
+| `kydrix status`         | shows the phase, the requirements and the next step                 |
+| `kydrix docs check`     | validates the documentation                                         |
+| `kydrix tests generate` | has the AI draft the tests                                          |
+| `kydrix tests check`    | validates the tests and checks that they are red before development |
+| `kydrix confirm <ID>`   | records the confirmation of a requirement or test                   |
+| `kydrix reopen <ID>`    | takes a requirement back to phase 1                                 |
+| `kydrix dev`            | starts the development server                                       |
+| `kydrix build`          | builds the app and checks requirements and lexicon                  |
+| `kydrix verify`         | runs the tests and writes the report                                |
+| `kydrix report`         | opens the report with the coverage matrix                           |
+| `kydrix ui`             | opens the visual suite                                              |
+
+## AI agent kit
+
+- **Hooks**: block writes that are out of phase. During development, for example, the AI cannot edit a test to make it pass.
+- **Skills**: teach the AI how to work in each phase.
+- **Agents**: separate the roles, so whoever writes the tests is not the one writing the code.
+- **Commands**: `/kydrix-status`, `/kydrix-next`, `/kydrix-new-requirement` and `/kydrix-fix`.
+
+## Visual suite
+
+`kydrix ui` opens a whiteboard that shows phases, ongoing steps and results in real time. It reads `.kydrix/state.json` and `.kydrix/events.log`.
+
+## Development
+
+You need Node.js 22.13 or later and [pnpm](https://pnpm.io/installation).
+
+```bash
+pnpm install
+pnpm check
+```
+
+The packages are described in [docs/architecture.md](docs/architecture.md), the coding rules in [CLAUDE.md](CLAUDE.md). The reference project is [examples/contacts](examples/contacts/README.md).
+
+## License
+
+[MIT](LICENSE)

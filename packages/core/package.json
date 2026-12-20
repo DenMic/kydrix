@@ -1,0 +1,26 @@
+{
+  "name": "@kydrix/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lexicon, requirements, state, events and gates. No browser dependency.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

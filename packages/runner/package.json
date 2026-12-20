@@ -1,0 +1,31 @@
+{
+  "name": "@kydrix/runner",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Compiles lexical tests into Playwright specs and reports their results.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/runner"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@kydrix/core": "workspace:*",
+    "@kydrix/data": "workspace:*",
+    "@kydrix/tdl": "workspace:*"
+  }
+}

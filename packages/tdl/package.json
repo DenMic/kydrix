@@ -1,0 +1,29 @@
+{
+  "name": "@kydrix/tdl",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tokenizer, parser, AST and validator for .tdl lexical tests.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/tdl"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@kydrix/core": "workspace:*"
+  }
+}

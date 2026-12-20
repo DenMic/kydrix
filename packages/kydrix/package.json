@@ -1,0 +1,37 @@
+{
+  "name": "kydrix",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A framework for building websites with an AI, guided by documentation and lexical tests.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/kydrix"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@kydrix/agent-kit": "workspace:*",
+    "@kydrix/cli": "workspace:*",
+    "@kydrix/core": "workspace:*",
+    "@kydrix/data": "workspace:*",
+    "@kydrix/react": "workspace:*",
+    "@kydrix/runner": "workspace:*",
+    "@kydrix/tdl": "workspace:*",
+    "@kydrix/ui": "workspace:*",
+    "@kydrix/vite-plugin": "workspace:*"
+  }
+}

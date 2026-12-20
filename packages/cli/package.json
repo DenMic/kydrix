@@ -1,0 +1,36 @@
+{
+  "name": "@kydrix/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The kydrix command, one module per subcommand.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/cli"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@kydrix/agent-kit": "workspace:*",
+    "@kydrix/core": "workspace:*",
+    "@kydrix/data": "workspace:*",
+    "@kydrix/react": "workspace:*",
+    "@kydrix/runner": "workspace:*",
+    "@kydrix/tdl": "workspace:*",
+    "@kydrix/ui": "workspace:*",
+    "@kydrix/vite-plugin": "workspace:*"
+  }
+}

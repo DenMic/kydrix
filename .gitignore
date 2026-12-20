@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build and cache
+dist/
+build/
+.vite/
+.react-router/
+.cache/
+*.tsbuildinfo
+.eslintcache
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Kydrix: local results (state.json stays versioned)
+.kydrix/report/
+
+# Local databases
+*.sqlite
+*.sqlite-*
+*.db
+
+# npm packages
+*.tgz
+
+# Editor and operating system
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal Claude Code settings
+.claude/settings.local.json

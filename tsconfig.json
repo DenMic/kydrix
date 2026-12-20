@@ -1,0 +1,43 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "sourceMap": false,
+    "noEmit": true,
+    "allowJs": true
+  },
+  "include": ["*.config.ts", "*.config.js", "tests", "e2e"],
+  "references": [
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/tdl"
+    },
+    {
+      "path": "packages/data"
+    },
+    {
+      "path": "packages/vite-plugin"
+    },
+    {
+      "path": "packages/react"
+    },
+    {
+      "path": "packages/runner"
+    },
+    {
+      "path": "packages/ui"
+    },
+    {
+      "path": "packages/agent-kit"
+    },
+    {
+      "path": "packages/cli"
+    },
+    {
+      "path": "packages/kydrix"
+    }
+  ]
+}

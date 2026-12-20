@@ -1,0 +1,29 @@
+{
+  "name": "@kydrix/data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "entity(), action() and the database adapters.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMic/kydrix.git",
+    "directory": "packages/data"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@kydrix/core": "workspace:*"
+  }
+}

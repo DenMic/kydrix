@@ -1,0 +1,37 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../tdl"
+    },
+    {
+      "path": "../data"
+    },
+    {
+      "path": "../vite-plugin"
+    },
+    {
+      "path": "../react"
+    },
+    {
+      "path": "../runner"
+    },
+    {
+      "path": "../ui"
+    },
+    {
+      "path": "../agent-kit"
+    },
+    {
+      "path": "../cli"
+    }
+  ]
+}
