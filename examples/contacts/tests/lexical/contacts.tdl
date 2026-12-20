@@ -1,0 +1,31 @@
+AREA CONT
+
+TEST T-CONT-01 "Sending a valid message"
+  COVERS REQ-CONT-01 criterion 1
+  AS Visitor
+  GIVEN I open the page "Contacts"
+  WHEN I type "Mario Rossi" in the field "Name"
+  AND I type "mario@example.com" in the field "Email"
+  AND I type "I would like a quote" in the field "Message"
+  AND I press the button "Send"
+  THEN I see the text "Thanks, we will get back to you soon"
+  AND there is 1 "Message" with email "mario@example.com"
+
+TEST T-CONT-02 "Email that is not valid"
+  COVERS REQ-CONT-01 criterion 2
+  AS Visitor
+  GIVEN I open the page "Contacts"
+  WHEN I type "Mario Rossi" in the field "Name"
+  AND I type "mario@" in the field "Email"
+  AND I type "I would like a quote" in the field "Message"
+  AND I press the button "Send"
+  THEN I see the text "Enter a valid email"
+  AND there are 0 "Message"
+
+TEST T-CONT-03 "Empty fields"
+  COVERS REQ-CONT-01 criterion 3
+  AS Visitor
+  GIVEN I open the page "Contacts"
+  WHEN I type "Mario Rossi" in the field "Name"
+  AND I type "mario@example.com" in the field "Email"
+  THEN the button "Send" is disabled

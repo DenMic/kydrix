@@ -1,44 +1,9 @@
-import {
-  checkDocs,
-  formatTimestamp,
-  readDocs,
-  withRequirement,
-  type Confirmations,
-  type Docs,
-  type Problem,
-  type Requirement,
-  type State,
-} from "@kydrix/core";
+import { formatTimestamp, readDocs, withRequirement, type Docs, type State } from "@kydrix/core";
 import { EXIT, type Command, type CommandContext, type CommandResult } from "../command.js";
+import { findDocsProblems } from "../docs-problems.js";
 import { changeProject, type Project } from "../record-command.js";
 
 const GATE = "docs check";
-
-function confirmationProblem(
-  { id, hash, file, line }: Requirement,
-  { requirements }: Confirmations,
-): Problem[] {
-  const confirmed = requirements[id];
-  if (confirmed?.hash === hash) return [];
-  const hint = `Read it, then confirm it with \`kydrix confirm ${id}\`.`;
-  if (confirmed === undefined) {
-    const message = `${id} has not been confirmed yet.`;
-    return [{ code: "DOCS_NOT_CONFIRMED", file, line, message, hint }];
-  }
-  const message = `${id} changed after it was confirmed.`;
-  return [{ code: "DOCS_CHANGED_AFTER_CONFIRM", file, line, message, hint }];
-}
-
-/** Errors in the text come first: confirming a requirement that must still change is useless. */
-function findProblems(docs: Docs, { state, confirmations, settings }: Project): Problem[] {
-  const ids = [...Object.keys(state.requirements), ...Object.keys(confirmations.requirements)];
-  const knownIds = [...new Set(ids)].toSorted();
-  const problems = checkDocs(docs, { knownIds, siteLanguage: settings.siteLanguage });
-  if (problems.length > 0) return problems;
-  return docs.requirements
-    .filter(({ isRetired }) => !isRetired)
-    .flatMap((requirement) => confirmationProblem(requirement, confirmations));
-}
 
 /** Green gate: requirements in phase 1 move to phase 2, retired ones leave the state. */
 function advance(state: State, { requirements }: Docs): { next: State; advanced: string[] } {
@@ -59,7 +24,7 @@ async function checkProject({ now }: CommandContext, project: Project): Promise<
   const { dir, lock, writeEvent } = project;
   await writeEvent({ type: "gate.start", data: { gate: GATE } });
   const docs = await readDocs(dir);
-  const errors = findProblems(docs, project);
+  const errors = findDocsProblems(docs, project, () => true);
   const result = errors.length === 0 ? "green" : "red";
   const { next, advanced } =
     result === "green" ? advance(project.state, docs) : { next: project.state, advanced: [] };

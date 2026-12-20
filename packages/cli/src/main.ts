@@ -5,6 +5,7 @@ import { docsCheckCommand } from "./commands/docs-check.js";
 import { initCommand } from "./commands/init.js";
 import { reopenCommand } from "./commands/reopen.js";
 import { statusCommand } from "./commands/status.js";
+import { testsCheckCommand } from "./commands/tests-check.js";
 import { formatJson, formatText } from "./output.js";
 import { CLI_VERSION } from "./version.js";
 
@@ -12,6 +13,7 @@ const COMMANDS: readonly Command[] = [
   initCommand,
   statusCommand,
   docsCheckCommand,
+  testsCheckCommand,
   confirmCommand,
   reopenCommand,
 ];

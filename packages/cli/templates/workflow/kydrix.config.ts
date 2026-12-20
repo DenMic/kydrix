@@ -4,5 +4,6 @@ export default {
   name: "{{name}}",
   // Language of the documentation, the lexicon and the visible texts.
   siteLanguage: "{{siteLanguage}}",
-  test: { browsers: ["chromium"] },
+  // Set language: "it" to write the .tdl tests with the Italian keywords.
+  test: { browsers: ["chromium"], language: "en" },
 } satisfies KydrixConfig;
