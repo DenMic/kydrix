@@ -17,7 +17,7 @@ beforeEach(async () => {
   projectDir = await mkdtemp(join(tmpdir(), "kydrix-state-"));
 });
 afterEach(async () => {
-  await rm(projectDir, { recursive: true, force: true });
+  await rm(projectDir, { recursive: true, force: true, maxRetries: 10 });
 });
 
 async function lockOrThrow(): Promise<ProjectLock> {

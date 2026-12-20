@@ -11,7 +11,7 @@ beforeEach(async () => {
   cwd = await mkdtemp(join(tmpdir(), "kydrix-cli-"));
 });
 afterEach(async () => {
-  await rm(cwd, { recursive: true, force: true });
+  await rm(cwd, { recursive: true, force: true, maxRetries: 10 });
 });
 
 const run = (args: string, folder = "."): Promise<Output> =>

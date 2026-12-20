@@ -52,7 +52,7 @@ beforeEach(async () => {
   await cp(CONTACTS, join(cwd, "docs"), { recursive: true });
 });
 afterEach(async () => {
-  await rm(join(cwd, ".."), { recursive: true, force: true });
+  await rm(join(cwd, ".."), { recursive: true, force: true, maxRetries: 10 });
 });
 
 describe("docs check", () => {

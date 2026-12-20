@@ -21,7 +21,7 @@ beforeEach(async () => {
   await cp(CONTACTS, join(projectDir, "docs"), { recursive: true });
 });
 afterEach(async () => {
-  await rm(projectDir, { recursive: true, force: true });
+  await rm(projectDir, { recursive: true, force: true, maxRetries: 10 });
 });
 
 async function edit(file: string, from: string, to: string): Promise<void> {
