@@ -1,7 +1,6 @@
 {
   "name": "kydrix",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.0",
   "description": "A framework for building websites with an AI, guided by documentation and lexical tests.",
   "license": "MIT",
   "repository": {

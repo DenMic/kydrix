@@ -1,7 +1,6 @@
 {
   "name": "@kydrix/cli",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.0",
   "description": "The kydrix command, one module per subcommand.",
   "license": "MIT",
   "repository": {

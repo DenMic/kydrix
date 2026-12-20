@@ -4,7 +4,7 @@ A framework for building websites with an AI, guided by someone who describes in
 
 Kydrix is not a new rendering engine: it is a layer on top of **Vite + React** with TypeScript, **React Router** and **Zod**. It adds what vibecoding lacks: a fixed workflow (documentation, tests, code, verification), the guards that enforce it, and a kit for AI agents.
 
-> **Status: in design.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev`, `build`, `verify`, `report` and the kit for Claude Code work so far, and the package on npm is a placeholder. The commands and examples below describe the intended behavior.
+> **Status: beta.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev`, `build`, `verify`, `report` and the kit for Claude Code work so far, and the beta is on npm as `kydrix@beta`. The other commands and examples below describe the intended behavior.
 
 ## Why
 
@@ -23,12 +23,14 @@ Each phase ends with an automatic check (gate): you move on to the next one only
 
 If a test fails, you go back to development. If a requirement is wrong, you go back to the documentation.
 
-## Quick start (planned)
+## Quick start
 
 ```bash
-npx kydrix init my-site
+npx kydrix@beta init my-site
 cd my-site
-npx kydrix status
+npm install
+npx playwright install chromium
+claude
 ```
 
 `init` creates the project structure, the rules for the AI (`AGENTS.md`) and the kit for the chosen agent: Claude Code for now, Cursor and Copilot later.

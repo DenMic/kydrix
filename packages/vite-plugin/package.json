@@ -1,7 +1,6 @@
 {
   "name": "@kydrix/vite-plugin",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.0",
   "description": "Vite plugin that generates the routes and checks data-kydrix and implements.",
   "license": "MIT",
   "repository": {
