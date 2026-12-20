@@ -1,4 +1,5 @@
 dist/
+packages/core/schemas/
 pnpm-lock.yaml
 playwright-report/
 test-results/
