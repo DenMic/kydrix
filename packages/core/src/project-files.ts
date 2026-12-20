@@ -3,6 +3,7 @@ import { join } from "node:path";
 type ProjectFiles = {
   readonly directory: string;
   readonly state: string;
+  readonly confirmations: string;
   readonly events: string;
   readonly lock: string;
   readonly eventsLock: string;
@@ -14,6 +15,7 @@ export function projectFiles(projectDir: string): ProjectFiles {
   return {
     directory,
     state: join(directory, "state.json"),
+    confirmations: join(directory, "confirmations.json"),
     events: join(directory, "events.log"),
     lock: join(directory, "lock"),
     eventsLock: join(directory, "events.lock"),

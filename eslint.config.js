@@ -33,7 +33,7 @@ export default defineConfig(
   },
   {
     files: ["**/*.test.{ts,tsx}", "**/*.spec.ts"],
-    rules: { "max-lines-per-function": "off" },
+    rules: { "max-lines-per-function": "off", "max-params": "off" },
   },
   prettier,
 );

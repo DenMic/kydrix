@@ -43,3 +43,15 @@ export function projectPhase(
   const phases = Object.values(requirements).map(({ phase }) => phase);
   return phases.length === 0 ? 1 : phases.reduce((low, phase) => (phase < low ? phase : low));
 }
+
+/** The state with one requirement added, replaced or (with undefined) removed. */
+export function withRequirement(
+  state: State,
+  id: string,
+  requirement: RequirementState | undefined,
+): State {
+  const others = Object.entries(state.requirements).filter(([key]) => key !== id);
+  const entries = requirement === undefined ? others : [...others, [id, requirement] as const];
+  const requirements = Object.fromEntries(entries.toSorted(([a], [b]) => a.localeCompare(b)));
+  return { ...state, requirements, phase: projectPhase(requirements) };
+}

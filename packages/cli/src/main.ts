@@ -1,11 +1,20 @@
 import { parseArgs } from "node:util";
 import { EXIT, stopped, type Command, type CommandContext, type CommandResult } from "./command.js";
+import { confirmCommand } from "./commands/confirm.js";
+import { docsCheckCommand } from "./commands/docs-check.js";
 import { initCommand } from "./commands/init.js";
+import { reopenCommand } from "./commands/reopen.js";
 import { statusCommand } from "./commands/status.js";
 import { formatJson, formatText } from "./output.js";
 import { CLI_VERSION } from "./version.js";
 
-const COMMANDS: readonly Command[] = [initCommand, statusCommand];
+const COMMANDS: readonly Command[] = [
+  initCommand,
+  statusCommand,
+  docsCheckCommand,
+  confirmCommand,
+  reopenCommand,
+];
 
 export type Output = {
   readonly exitCode: number;
@@ -70,21 +79,30 @@ async function runCommand(
 
 /** Runs one command line. The only place that decides what is printed and the exit code. */
 export async function main(argv: readonly string[], context: CommandContext): Promise<Output> {
-  const [name = "--help", ...rest] = argv;
-  if (name === "--version") return { exitCode: EXIT.ok, stdout: `${CLI_VERSION}\n`, stderr: "" };
-  if (name === "--help" || rest.includes("--help")) {
+  const [first = "--help"] = argv;
+  if (first === "--version") return { exitCode: EXIT.ok, stdout: `${CLI_VERSION}\n`, stderr: "" };
+  if (first === "--help" || argv.includes("--help")) {
     return { exitCode: EXIT.ok, stdout: `${helpText()}\n`, stderr: "" };
   }
   const start = context.now().getTime();
-  const command = COMMANDS.find((candidate) => candidate.name === name);
+  // Some names have two words, such as "docs check".
+  const command = COMMANDS.find(({ name }) =>
+    name.split(" ").every((word, index) => argv[index] === word),
+  );
   const result =
     command === undefined
-      ? usageError(`Unknown command "${name}".`)
-      : await runCommand(command, rest, context).catch(internalError);
+      ? usageError(`Unknown command "${first}".`)
+      : await runCommand(command, argv.slice(command.name.split(" ").length), context).catch(
+          internalError,
+        );
   const { exitCode } = result;
   if (argv.includes("--json")) {
     const durationMs = context.now().getTime() - start;
-    return { exitCode, stdout: formatJson(result, { command: name, durationMs }), stderr: "" };
+    return {
+      exitCode,
+      stdout: formatJson(result, { command: command?.name ?? first, durationMs }),
+      stderr: "",
+    };
   }
   const text = formatText(result);
   return exitCode === EXIT.ok
