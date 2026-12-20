@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +16,8 @@ const npm = (cwd: string, args: string): string =>
 
 test("a project created by init installs, type checks and builds", () => {
   test.setTimeout(180_000);
-  const folder = mkdtempSync(join(tmpdir(), "kydrix-e2e-"));
+  // CI gives Windows a short temporary path (RUNNER~1), which React Router cannot build from.
+  const folder = realpathSync.native(mkdtempSync(join(tmpdir(), "kydrix-e2e-")));
   try {
     kydrix(folder, "init", "contacts");
     const project = join(folder, "contacts");
