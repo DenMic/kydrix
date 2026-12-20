@@ -19,6 +19,7 @@ build/
 
 # Logs
 *.log
+!packages/*/fixtures/**/*.log
 
 # Tests
 coverage/

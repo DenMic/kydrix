@@ -1,0 +1,19 @@
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:00.218+01:00","type":"project.created","run":"r_7f3a","source":"cli","data":{"name":"contacts"}}
+{"v":1,"seq":2,"ts":"2026-12-19T09:14:01.218+01:00","type":"command.start","run":"r_7f3a","source":"cli","data":{"command":"verify","args":["--req","REQ-CONT-01"]}}
+{"v":1,"seq":3,"ts":"2026-12-19T09:14:02.218+01:00","type":"gate.start","run":"r_7f3a","source":"cli","data":{"gate":"verify"}}
+{"v":1,"seq":4,"ts":"2026-12-19T09:14:03.218+01:00","type":"test.generated","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"file":"tests/lexical/contacts.tdl","hash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+{"v":1,"seq":5,"ts":"2026-12-19T09:14:04.218+01:00","type":"test.confirmed","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"file":"tests/lexical/contacts.tdl","hash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+{"v":1,"seq":6,"ts":"2026-12-19T09:14:05.218+01:00","type":"build.start","run":"r_7f3a","source":"cli","data":{}}
+{"v":1,"seq":7,"ts":"2026-12-19T09:14:06.218+01:00","type":"build.end","run":"r_7f3a","source":"cli","data":{"result":"green","errors":0}}
+{"v":1,"seq":8,"ts":"2026-12-19T09:14:07.218+01:00","type":"server.started","run":"r_7f3a","source":"cli","data":{"url":"http://127.0.0.1:4173/"}}
+{"v":1,"seq":9,"ts":"2026-12-19T09:14:08.218+01:00","type":"test.start","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"browser":"chromium","attempt":1}}
+{"v":1,"seq":10,"ts":"2026-12-19T09:14:09.218+01:00","type":"step.start","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"index":3,"text":"I see the text \"Enter a valid email\"","pos":"tests/lexical/contacts.tdl:20"}}
+{"v":1,"seq":11,"ts":"2026-12-19T09:14:10.218+01:00","type":"step.end","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"index":3,"text":"I see the text \"Enter a valid email\"","pos":"tests/lexical/contacts.tdl:20","result":"red","durationMs":5012}}
+{"v":1,"seq":12,"ts":"2026-12-19T09:14:11.218+01:00","type":"test.end","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","test":"T-CONT-02","data":{"browser":"chromium","attempt":1,"result":"red","screenshot":".kydrix/report/T-CONT-02/step-3.png"}}
+{"v":1,"seq":13,"ts":"2026-12-19T09:14:12.218+01:00","type":"requirement.phase","run":"r_7f3a","source":"cli","req":"REQ-CONT-01","data":{"from":4,"to":3,"reason":"T-CONT-02 is red"}}
+{"v":1,"seq":14,"ts":"2026-12-19T09:14:13.218+01:00","type":"gate.end","run":"r_7f3a","source":"cli","data":{"gate":"verify","result":"red","errors":1}}
+{"v":1,"seq":15,"ts":"2026-12-19T09:14:14.218+01:00","type":"error","run":"r_7f3a","source":"cli","data":{"code":"RUN_APP_NOT_STARTED","message":"Port in use"}}
+{"v":1,"seq":16,"ts":"2026-12-19T09:14:15.218+01:00","type":"command.end","run":"r_7f3a","source":"cli","data":{"command":"verify","exitCode":1,"durationMs":8120}}
+{"v":1,"seq":17,"ts":"2026-12-19T09:14:16.218+01:00","type":"hook.blocked","run":"r_7f3a","source":"hook","data":{"file":"tests/lexical/contacts.tdl","phase":3,"reason":"Tests cannot change in phase 3"}}
+{"v":1,"seq":18,"ts":"2026-12-19T09:14:17.218+01:00","type":"agent.edit","run":"r_7f3a","source":"hook","data":{"file":"app/pages/contacts.kydrix.tsx","tool":"Edit"}}
+{"v":1,"seq":19,"ts":"2026-12-19T09:14:18.218+01:00","type":"agent.stop","run":"r_7f3a","source":"hook","data":{"agent":"kydrix-developer"}}

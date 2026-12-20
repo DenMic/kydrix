@@ -1,0 +1,9 @@
+not json
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"test.skipped","run":"r_1","source":"cli","data":{}}
+{"v":2,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"build.start","run":"r_1","source":"cli","data":{}}
+{"v":1,"seq":0,"ts":"2026-12-19T09:14:03+01:00","type":"build.start","run":"r_1","source":"cli","data":{}}
+{"v":1,"seq":1,"ts":"yesterday","type":"build.start","run":"r_1","source":"cli","data":{}}
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"build.start","run":"r_1","source":"browser","data":{}}
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"requirement.phase","run":"r_1","source":"cli","data":{"from":1,"to":2,"reason":"gate"}}
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"error","run":"r_1","source":"cli","data":{"code":"NOPE","message":"x"}}
+{"v":1,"seq":1,"ts":"2026-12-19T09:14:03+01:00","type":"command.end","run":"r_1","source":"cli","data":{"command":"build","exitCode":0}}
