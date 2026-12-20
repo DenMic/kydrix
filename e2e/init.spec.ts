@@ -33,11 +33,13 @@ test("a project created by init installs, type checks and builds", () => {
     for (const command of ["dev", "build"]) {
       expect(runWithoutDependencies(project, command).stderr).toContain("BUILD_TOOL_MISSING");
     }
+    // This version of Kydrix may not be on npm yet, so it is linked from the repository.
+    const version = kydrix(project, "--version").trim();
+    const wanted = npm(project, "pkg get devDependencies.kydrix").trim();
+    expect(wanted).toBe(JSON.stringify(`^${version}`));
+    npm(project, "pkg delete devDependencies.kydrix");
     npm(project, "install --no-audit --no-fund");
-    // The project must be checked against this version of Kydrix, not the one on npm.
-    const installed = join(project, "node_modules", "kydrix");
-    rmSync(installed, { recursive: true, force: true, maxRetries: 10 });
-    symlinkSync(KYDRIX, installed, "junction");
+    symlinkSync(KYDRIX, join(project, "node_modules", "kydrix"), "junction");
     npm(project, "run typecheck");
     kydrix(project, "build");
   } finally {
