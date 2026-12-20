@@ -1,13 +1,19 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CLAUDE_KIT_DIR } from "@kydrix/agent-kit";
 
 const TEMPLATES_DIR = fileURLToPath(new URL("../templates/", import.meta.url));
 
-export type TemplateName = "app" | "workflow";
+/** Folders whose files `kydrix init` copies. */
+const TEMPLATES = {
+  app: join(TEMPLATES_DIR, "app"),
+  workflow: join(TEMPLATES_DIR, "workflow"),
+  claude: CLAUDE_KIT_DIR,
+} as const;
 
 type Copy = {
-  readonly template: TemplateName;
+  readonly template: keyof typeof TEMPLATES;
   readonly targetDir: string;
   readonly values: Readonly<Record<string, string>>;
 };
@@ -38,7 +44,7 @@ async function writeNewFile(path: string, text: string): Promise<boolean> {
 
 /** Copies a template without ever overwriting a file. Returns the files that already existed. */
 export async function copyTemplate({ template, targetDir, values }: Copy): Promise<string[]> {
-  const root = join(TEMPLATES_DIR, template);
+  const root = TEMPLATES[template];
   const entries = await readdir(root, { recursive: true, withFileTypes: true });
   const skipped: string[] = [];
   for (const entry of entries.filter((candidate) => candidate.isFile())) {

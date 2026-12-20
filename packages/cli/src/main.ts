@@ -10,7 +10,8 @@ import { reopenCommand } from "./commands/reopen.js";
 import { statusCommand } from "./commands/status.js";
 import { verifyCommand } from "./commands/verify.js";
 import { testsCheckCommand } from "./commands/tests-check.js";
-import { formatJson, formatText } from "./output.js";
+import { HOOK_USAGE, runHook } from "./hooks/run-hook.js";
+import { formatJson, formatText, type Output } from "./output.js";
 import { CLI_VERSION } from "./version.js";
 
 const COMMANDS: readonly Command[] = [
@@ -26,15 +27,10 @@ const COMMANDS: readonly Command[] = [
   reopenCommand,
 ];
 
-export type Output = {
-  readonly exitCode: number;
-  readonly stdout: string;
-  readonly stderr: string;
-};
-
 function helpText(): string {
-  const width = Math.max(...COMMANDS.map(({ usage }) => usage.length));
-  const commands = COMMANDS.map(({ usage, summary }) => `  ${usage.padEnd(width)}  ${summary}`);
+  const all = [...COMMANDS, { usage: HOOK_USAGE, summary: "used by the kit for AI agents" }];
+  const width = Math.max(...all.map(({ usage }) => usage.length));
+  const commands = all.map(({ usage, summary }) => `  ${usage.padEnd(width)}  ${summary}`);
   return [
     "Usage: kydrix <command> [options]",
     "",
@@ -94,6 +90,10 @@ export async function main(argv: readonly string[], context: CommandContext): Pr
   if (first === "--help" || argv.includes("--help")) {
     return { exitCode: EXIT.ok, stdout: `${helpText()}\n`, stderr: "" };
   }
+  if (first === "hook") {
+    const output = await runHook(context, argv.slice(1));
+    if (output !== undefined) return output;
+  }
   const start = context.now().getTime();
   // Some names have two words, such as "docs check".
   const command = COMMANDS.find(({ name }) =>
@@ -101,7 +101,7 @@ export async function main(argv: readonly string[], context: CommandContext): Pr
   );
   const result =
     command === undefined
-      ? usageError(`Unknown command "${first}".`)
+      ? usageError(`Unknown command "${first}".`, first === "hook" ? HOOK_USAGE : undefined)
       : await runCommand(command, argv.slice(command.name.split(" ").length), context).catch(
           internalError,
         );

@@ -9,6 +9,8 @@ export type CommandContext = {
   readonly cwd: string;
   readonly now: () => Date;
   readonly newRunId: () => string;
+  /** Everything on the standard input. Only the hooks read it. */
+  readonly readInput: () => Promise<string>;
 };
 
 export type CommandResult = {
