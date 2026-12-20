@@ -4,7 +4,7 @@ Kydrix is a layer on top of Vite + React, not a rendering engine. This repositor
 
 ## Commands
 
-- `pnpm install`: install dependencies (Node.js 22.13 or later)
+- `pnpm install`: install dependencies (Node.js 22.22 or later)
 - `pnpm check`: formatting, type check and build, lint, unit tests. Run it before every commit.
 - `pnpm test:e2e`: end-to-end tests. The first time, run `pnpm exec playwright install chromium`.
 - `pnpm changeset`: describe a change to a package for the changelog

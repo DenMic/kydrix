@@ -14,14 +14,16 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./bin": "./dist/bin.js"
   },
   "files": [
     "dist",
-    "!dist/**/*.test.*"
+    "!dist/**/*.test.*",
+    "templates"
   ],
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.22.0"
   },
   "dependencies": {
     "@kydrix/agent-kit": "workspace:*",
@@ -32,5 +34,8 @@
     "@kydrix/tdl": "workspace:*",
     "@kydrix/ui": "workspace:*",
     "@kydrix/vite-plugin": "workspace:*"
+  },
+  "bin": {
+    "kydrix": "./dist/bin.js"
   }
 }

@@ -1,0 +1,36 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { stateSchema } from "@kydrix/core";
+import { expect, test } from "@playwright/test";
+
+const BIN = fileURLToPath(new URL("../packages/kydrix/dist/bin.js", import.meta.url));
+const KYDRIX = fileURLToPath(new URL("../packages/kydrix", import.meta.url));
+
+const kydrix = (cwd: string, ...args: string[]): string =>
+  execFileSync(process.execPath, [BIN, ...args], { cwd, encoding: "utf8" });
+const npm = (cwd: string, args: string): string =>
+  execFileSync(`npm ${args}`, { cwd, encoding: "utf8", shell: true });
+
+test("a project created by init installs, type checks and builds", () => {
+  test.setTimeout(180_000);
+  const folder = mkdtempSync(join(tmpdir(), "kydrix-e2e-"));
+  try {
+    kydrix(folder, "init", "contacts");
+    const project = join(folder, "contacts");
+    const status = JSON.parse(kydrix(project, "status", "--json")) as { state: unknown };
+    expect(stateSchema.safeParse(status.state).success).toBe(true);
+
+    npm(project, "install --no-audit --no-fund");
+    // The project must be checked against this version of Kydrix, not the one on npm.
+    const installed = join(project, "node_modules", "kydrix");
+    rmSync(installed, { recursive: true, force: true });
+    symlinkSync(KYDRIX, installed, "junction");
+    npm(project, "run typecheck");
+    npm(project, "run build");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});

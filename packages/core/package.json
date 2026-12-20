@@ -22,7 +22,7 @@
     "schemas"
   ],
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.22.0"
   },
   "dependencies": {
     "zod": "^4.6.7"

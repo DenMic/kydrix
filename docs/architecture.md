@@ -32,6 +32,16 @@ The CLI, the hooks and the visual suite share the files in `.kydrix/`. Their for
 
 Event types and error codes are closed lists in `event-schema.ts` and `error-codes.ts`. The JSON Schema cannot express one rule, checked only by `core`: the project phase is the lowest phase among the requirements.
 
+## Command line
+
+Each subcommand is a module in `packages/cli/src/commands/` with a `run` function that returns a result. Only `main.ts` turns results into text or JSON and decides what is printed.
+
+- With `--json` every command prints one object with the same keys: `command`, `result`, `exitCode`, `durationMs`, `errors`, `state`, `nextStep`.
+- Exit codes: 0 success, 1 red gate or failed tests, 2 blocked action, 3 usage or configuration error, 4 project busy, 5 internal error.
+- `kydrix init` copies `packages/cli/templates/`: `workflow/` always, `app/` only for a new project. It never overwrites a file. A leading underscore in a template name becomes a dot, because npm does not publish every dotfile.
+
+To try the CLI from this repository, run `pnpm build` and then `node packages/kydrix/dist/bin.js`.
+
 ## Releases
 
 Versions and changelogs are managed with [Changesets](https://github.com/changesets/changesets): run `pnpm changeset` in every pull request that changes a package. All packages are marked `private` until the first beta, so nothing can be published by mistake.

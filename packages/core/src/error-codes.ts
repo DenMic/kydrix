@@ -2,6 +2,12 @@ import { z } from "zod";
 
 /** Closed registry of error codes, so skills and the visual suite can react without parsing text. */
 export const ERROR_CODES = {
+  USAGE_INVALID: "The command line is not valid.",
+  INIT_TARGET_NOT_EMPTY: "The folder already contains something that is not a supported project.",
+  INIT_ALREADY_DONE: "The folder is already a Kydrix project.",
+  CONFIG_NOT_FOUND: "The project has no kydrix.config.ts.",
+  CONFIG_INVALID: "The configuration file is not valid.",
+  INTERNAL_ERROR: "Kydrix stopped because of an unexpected error.",
   STATE_NOT_FOUND: "The project has no .kydrix/state.json.",
   STATE_INVALID: "The state file does not follow its schema.",
   STATE_LOCKED: "Another command is working on the project.",
