@@ -34,6 +34,8 @@ jobs:
         run: pnpm format:check
       - name: Type check and build
         run: pnpm build
+      - name: Type check the examples
+        run: pnpm typecheck:examples
       - name: Lint
         run: pnpm lint
       - name: Unit tests

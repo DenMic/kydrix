@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,6 +14,12 @@ const kydrix = (cwd: string, ...args: string[]): string =>
 const npm = (cwd: string, args: string): string =>
   execFileSync(`npm ${args}`, { cwd, encoding: "utf8", shell: true });
 
+/** pnpm adds its own packages to NODE_PATH, and a project must not find React Router there. */
+function runWithoutDependencies(cwd: string, command: string) {
+  const env = { ...process.env, NODE_PATH: "" };
+  return spawnSync(process.execPath, [BIN, command], { cwd, env, encoding: "utf8" });
+}
+
 test("a project created by init installs, type checks and builds", () => {
   test.setTimeout(180_000);
   // CI gives Windows a short temporary path (RUNNER~1), which React Router cannot build from.
@@ -24,13 +30,16 @@ test("a project created by init installs, type checks and builds", () => {
     const status = JSON.parse(kydrix(project, "status", "--json")) as { state: unknown };
     expect(stateSchema.safeParse(status.state).success).toBe(true);
 
+    for (const command of ["dev", "build"]) {
+      expect(runWithoutDependencies(project, command).stderr).toContain("BUILD_TOOL_MISSING");
+    }
     npm(project, "install --no-audit --no-fund");
     // The project must be checked against this version of Kydrix, not the one on npm.
     const installed = join(project, "node_modules", "kydrix");
     rmSync(installed, { recursive: true, force: true, maxRetries: 10 });
     symlinkSync(KYDRIX, installed, "junction");
     npm(project, "run typecheck");
-    npm(project, "run build");
+    kydrix(project, "build");
   } finally {
     rmSync(folder, { recursive: true, force: true, maxRetries: 10 });
   }

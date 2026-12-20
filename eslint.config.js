@@ -4,7 +4,15 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["**/dist/", "packages/cli/templates/", "playwright-report/", "test-results/"]),
+  globalIgnores([
+    "**/dist/",
+    "**/build/",
+    ".e2e/",
+    "**/.react-router/",
+    "packages/cli/templates/",
+    "playwright-report/",
+    "test-results/",
+  ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
@@ -27,8 +35,8 @@ export default defineConfig(
     },
   },
   {
-    // Tool configuration files must use a default export.
-    files: ["*.config.{js,ts}"],
+    // Tool configuration files and React Router modules must use a default export.
+    files: ["**/*.config.{js,ts}", "examples/*/app/{root.tsx,routes.ts,pages/**/*.tsx}"],
     rules: { "no-restricted-syntax": "off" },
   },
   {

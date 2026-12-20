@@ -18,9 +18,9 @@ Kydrix is a pnpm monorepo. All packages share one version. Users install only `k
 Two rules keep the design simple:
 
 - **Dependencies go one way.** `tests/packages.test.ts` fails if a package depends on one it should not use.
-- **Only the CLI writes in `.kydrix/`.** Hooks, skills and the visual suite call the CLI or read its files. They contain no rules of their own.
+- **Only the CLI writes in `.kydrix/`.** Hooks, skills and the visual suite call the CLI or read its files. They contain no rules of their own. The one exception is `.kydrix/db/`, where the app keeps its local database.
 
-`react` uses only types from `core`, because it ends up in the browser bundle.
+`react` uses only types from `core`, because it ends up in the browser bundle. For the same reason `kydrix/data` exports only `entity()`: the rest of `data` needs Node.js.
 
 ## State contract
 
@@ -32,7 +32,7 @@ The CLI, the hooks and the visual suite share the files in `.kydrix/`. Their for
 
 Event types and error codes are closed lists in `event-schema.ts` and `error-codes.ts`. The JSON Schema cannot express one rule, checked only by `core`: the project phase is the lowest phase among the requirements.
 
-The format of the project documentation is described in [documentation-format.md](documentation-format.md), and the language of the tests in [lexical-tests.md](lexical-tests.md).
+The format of the project documentation is described in [documentation-format.md](documentation-format.md), the language of the tests in [lexical-tests.md](lexical-tests.md), and the code of the app in [app-code.md](app-code.md).
 
 ## Command line
 
@@ -40,6 +40,7 @@ Each subcommand is a module in `packages/cli/src/commands/` with a `run` functio
 
 - With `--json` every command prints one object with the same keys: `command`, `result`, `exitCode`, `durationMs`, `errors`, `state`, `nextStep`.
 - Exit codes: 0 success, 1 red gate or failed tests, 2 blocked action, 3 usage or configuration error, 4 project busy, 5 internal error.
+- `kydrix dev` and `kydrix build` start the React Router installed in the project, in a process of its own. `dev` does not lock the project, so other commands can run meanwhile. The Vite plugin tells it the address of the server, and stops the server when its parent ends.
 - `kydrix init` copies `packages/cli/templates/`: `workflow/` always, `app/` only for a new project. It never overwrites a file. A leading underscore in a template name becomes a dot, because npm does not publish every dotfile.
 
 To try the CLI from this repository, run `pnpm build` and then `node packages/kydrix/dist/bin.js`.

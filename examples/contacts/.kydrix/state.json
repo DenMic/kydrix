@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "phase": 3,
+  "requirements": {
+    "REQ-CONT-01": {
+      "phase": 3,
+      "tests": [
+        "T-CONT-01",
+        "T-CONT-02",
+        "T-CONT-03"
+      ]
+    }
+  },
+  "lastGate": {
+    "name": "tests check",
+    "result": "green",
+    "at": "2026-12-20T13:19:55.691+01:00"
+  }
+}

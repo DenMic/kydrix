@@ -4,7 +4,7 @@ A framework for building websites with an AI, guided by someone who describes in
 
 Kydrix is not a new rendering engine: it is a layer on top of **Vite + React** with TypeScript, **React Router** and **Zod**. It adds what vibecoding lacks: a fixed workflow (documentation, tests, code, verification), the guards that enforce it, and a kit for AI agents.
 
-> **Status: in design.** Only `init`, `status`, `docs check`, `tests check`, `confirm` and `reopen` work so far, and the package on npm is a placeholder. The commands and examples below describe the intended behavior.
+> **Status: in design.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev` and `build` work so far, and the package on npm is a placeholder. The commands and examples below describe the intended behavior.
 
 ## Why
 

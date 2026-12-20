@@ -9,12 +9,13 @@
   },
   "scripts": {
     "build": "tsc -b",
+    "typecheck:examples": "pnpm --filter \"./examples/*\" typecheck",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "tsc -b && vitest run",
     "test:e2e": "tsc -b && playwright test",
-    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm test",
+    "check": "pnpm format:check && pnpm build && pnpm typecheck:examples && pnpm lint && pnpm test",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"

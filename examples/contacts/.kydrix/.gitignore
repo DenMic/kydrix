@@ -1,0 +1,10 @@
+# state.json and report/latest.json are versioned; the rest is local.
+lock
+*.lock
+*.cleaning
+*.tmp
+events*.log
+cache/
+db/
+report/*
+!report/latest.json

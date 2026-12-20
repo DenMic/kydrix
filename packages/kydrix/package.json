@@ -18,6 +18,18 @@
     "./config": {
       "types": "./dist/config.d.ts",
       "default": "./dist/config.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "default": "./dist/data.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
     }
   },
   "files": [
@@ -40,5 +52,13 @@
   },
   "bin": {
     "kydrix": "./dist/bin.js"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "vite": "^8.4.4"
   }
 }

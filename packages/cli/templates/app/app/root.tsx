@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./styles/global.css";
 import { texts } from "./texts";
 
-export function Layout({ children }: { readonly children: ReactNode }) {
+export function Layout({ children }: { readonly children: ReactNode }): ReactElement {
   return (
     <html lang="{{siteLanguage}}">
       <head>
@@ -22,6 +22,6 @@ export function Layout({ children }: { readonly children: ReactNode }) {
   );
 }
 
-export default function Root() {
+export default function Root(): ReactElement {
   return <Outlet />;
 }
