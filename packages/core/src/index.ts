@@ -1,5 +1,16 @@
 /** Lexicon, requirements, state, events and gates. No browser dependency. */
 export { BROWSERS, configSchema, type KydrixConfig, type KydrixSettings } from "./config.js";
+export {
+  confirmationsSchema,
+  NO_CONFIRMATIONS,
+  type Confirmations,
+} from "./confirmations-schema.js";
+export { checkDocs, type CheckOptions } from "./docs/check-docs.js";
+export { findTerm, type Term, type TermType } from "./docs/lexicon.js";
+export { blockText, type TextBlock } from "./docs/markdown.js";
+export type { PageEntry } from "./docs/page-map.js";
+export { readDocs, type Docs } from "./docs/read-docs.js";
+export type { Priority, Requirement } from "./docs/requirements.js";
 export { ERROR_CODES, errorCodeSchema, type ErrorCode } from "./error-codes.js";
 export {
   appendEvent,
@@ -30,9 +41,10 @@ export {
   type TestResult,
 } from "./identifiers.js";
 export { fail, ok, type Problem, type Result } from "./result.js";
-export { lockProject, readState, type ProjectLock } from "./state-file.js";
+export { lockProject, readConfirmations, readState, type ProjectLock } from "./state-file.js";
 export {
   projectPhase,
+  withRequirement,
   requirementStateSchema,
   STATE_VERSION,
   stateSchema,

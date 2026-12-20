@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { z } from "zod";
 import { parseEventLine } from "./event-log.js";
+import { confirmationsSchema } from "./confirmations-schema.js";
 import { eventSchema } from "./event-schema.js";
 import { stateSchema } from "./state-schema.js";
 
@@ -36,6 +37,7 @@ test.each(lines("invalid/events.log"))("rejects the event %s", (line) => {
 // The published JSON Schemas. After an intended change run `pnpm test -u` and review the diff.
 test.each([
   ["state", stateSchema],
+  ["confirmations", confirmationsSchema],
   ["event", eventSchema],
 ])("the JSON Schema of %s is up to date", async (name, schema) => {
   const json = `${JSON.stringify(z.toJSONSchema(schema), null, 2)}\n`;

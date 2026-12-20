@@ -27,11 +27,11 @@ test("a project created by init installs, type checks and builds", () => {
     npm(project, "install --no-audit --no-fund");
     // The project must be checked against this version of Kydrix, not the one on npm.
     const installed = join(project, "node_modules", "kydrix");
-    rmSync(installed, { recursive: true, force: true });
+    rmSync(installed, { recursive: true, force: true, maxRetries: 10 });
     symlinkSync(KYDRIX, installed, "junction");
     npm(project, "run typecheck");
     npm(project, "run build");
   } finally {
-    rmSync(folder, { recursive: true, force: true });
+    rmSync(folder, { recursive: true, force: true, maxRetries: 10 });
   }
 });
