@@ -39,6 +39,7 @@ jobs:
       - name: Unit tests
         run: pnpm test
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        # Only Linux needs extra system libraries; on Windows installing them takes minutes.
+        run: pnpm exec playwright install --only-shell ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
       - name: End-to-end tests
         run: pnpm test:e2e

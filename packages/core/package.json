@@ -18,9 +18,13 @@
   },
   "files": [
     "dist",
-    "!dist/**/*.test.*"
+    "!dist/**/*.test.*",
+    "schemas"
   ],
   "engines": {
     "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }

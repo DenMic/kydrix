@@ -1,0 +1,38 @@
+{
+  "unsupported version": { "version": 2, "phase": 1, "requirements": {} },
+  "phase out of range": { "version": 1, "phase": 5, "requirements": {} },
+  "project phase that is not the lowest": {
+    "version": 1,
+    "phase": 3,
+    "requirements": { "REQ-CONT-01": { "phase": 2, "tests": [] } }
+  },
+  "requirement ID with the wrong format": {
+    "version": 1,
+    "phase": 1,
+    "requirements": { "CONT-1": { "phase": 1, "tests": [] } }
+  },
+  "test ID with the wrong format": {
+    "version": 1,
+    "phase": 2,
+    "requirements": { "REQ-CONT-01": { "phase": 2, "tests": ["CONT-01"] } }
+  },
+  "unknown result": {
+    "version": 1,
+    "phase": 2,
+    "requirements": { "REQ-CONT-01": { "phase": 2, "tests": [], "result": "passed" } }
+  },
+  "unknown gate": {
+    "version": 1,
+    "phase": 1,
+    "requirements": {},
+    "lastGate": { "name": "deploy", "result": "green", "at": "2026-12-19T09:12:00+01:00" }
+  },
+  "time without offset": {
+    "version": 1,
+    "phase": 1,
+    "requirements": {},
+    "lastGate": { "name": "docs check", "result": "green", "at": "2026-12-19T09:12:00" }
+  },
+  "unknown key": { "version": 1, "phase": 1, "requirements": {}, "owner": "someone" },
+  "missing requirements": { "version": 1, "phase": 1 }
+}

@@ -22,6 +22,16 @@ Two rules keep the design simple:
 
 `react` uses only types from `core`, because it ends up in the browser bundle.
 
+## State contract
+
+The CLI, the hooks and the visual suite share the files in `.kydrix/`. Their format is defined in `core` and published as JSON Schema in `packages/core/schemas/`.
+
+- **`state.json`** is the current snapshot. Only the holder of `.kydrix/lock` writes it. A write replaces the whole file at once, so readers need no lock.
+- **`events.log`** is the history, one JSON event per line, at most 4 KB each. Commands and hooks append through a short lock of their own, `events.lock`, which also assigns the sequence number `seq`. Above 10 MB the file becomes `events.1.log`, and three files are kept.
+- **Locks** contain the process ID of their owner. The lock of a process that no longer exists is replaced.
+
+Event types and error codes are closed lists in `event-schema.ts` and `error-codes.ts`. The JSON Schema cannot express one rule, checked only by `core`: the project phase is the lowest phase among the requirements.
+
 ## Releases
 
 Versions and changelogs are managed with [Changesets](https://github.com/changesets/changesets): run `pnpm changeset` in every pull request that changes a package. All packages are marked `private` until the first beta, so nothing can be published by mistake.
