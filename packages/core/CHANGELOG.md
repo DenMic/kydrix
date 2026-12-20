@@ -1,0 +1,7 @@
+# @kydrix/core
+
+## 0.1.0-beta.0
+
+### Minor Changes
+
+- eb9cb8b: Add the state contract: schemas for `state.json` and `events.log`, error codes, atomic writes, locks and log rotation.

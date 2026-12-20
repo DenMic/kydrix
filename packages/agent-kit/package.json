@@ -1,7 +1,6 @@
 {
   "name": "@kydrix/agent-kit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.0",
   "description": "Templates for AGENTS.md, CLAUDE.md and the .claude/ folder.",
   "license": "MIT",
   "repository": {

@@ -1,0 +1,27 @@
+# kydrix
+
+## 0.1.0-beta.0
+
+### Minor Changes
+
+- 79b5d3e: `kydrix init` creates the kit for Claude Code: `AGENTS.md`, `CLAUDE.md` and `.claude/` with hooks, skills, commands and agents. The guard blocks writes that are out of phase, also from the terminal. Add `kydrix hook` and `kydrix reopen <ID> --new`, and `kydrix status` shows the requirement to work on.
+- d0f0666: Add the `kydrix` command with `init` and `status`, the `--json` output and `kydrix.config.ts`.
+- ae40a07: Add `kydrix docs check`, `kydrix confirm` and `kydrix reopen`, with the parsers for the lexicon, the page map and the requirements.
+- 35ecf5f: Add the `.tdl` language for lexical tests, with Italian aliases, and `kydrix tests check`. `kydrix confirm` now accepts tests too.
+- 19063ad: `kydrix confirm` accepts many IDs in one command. The kit for Claude Code allows the `npx kydrix` commands and the skills of the phases. `kydrix init` creates a readable base style. `kydrix verify --no-retries` does not repeat failed tests, and the hook after each change uses it. `kydrix verify` runs at most two browsers at the same time, and explains a test that stopped without a result.
+- 9889947: Add `kydrix verify`, which runs the lexical tests with Playwright and moves green requirements to phase 4, and `kydrix report`. `kydrix.config.ts` accepts `test.timeoutMs` and `test.retries`.
+- 8f51559: Add `page()`, `entity()`, `action()` and `useEntityForm()`, the Vite plugin `kydrix/vite`, a SQLite database, and the commands `kydrix dev` and `kydrix build`.
+
+### Patch Changes
+
+- 8df4da3: `kydrix dev` prepares the browser libraries before the first page, which could stay without JavaScript on a slow computer.
+- Updated dependencies [eb9cb8b]
+  - @kydrix/core@0.1.0-beta.0
+  - @kydrix/agent-kit@0.1.0-beta.0
+  - @kydrix/cli@0.1.0-beta.0
+  - @kydrix/data@0.1.0-beta.0
+  - @kydrix/react@0.1.0-beta.0
+  - @kydrix/runner@0.1.0-beta.0
+  - @kydrix/tdl@0.1.0-beta.0
+  - @kydrix/ui@0.1.0-beta.0
+  - @kydrix/vite-plugin@0.1.0-beta.0
