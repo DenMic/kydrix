@@ -1436,6 +1436,12 @@
             "code": {
               "type": "string",
               "enum": [
+                "USAGE_INVALID",
+                "INIT_TARGET_NOT_EMPTY",
+                "INIT_ALREADY_DONE",
+                "CONFIG_NOT_FOUND",
+                "CONFIG_INVALID",
+                "INTERNAL_ERROR",
                 "STATE_NOT_FOUND",
                 "STATE_INVALID",
                 "STATE_LOCKED",

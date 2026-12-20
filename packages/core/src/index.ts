@@ -1,4 +1,5 @@
 /** Lexicon, requirements, state, events and gates. No browser dependency. */
+export { BROWSERS, configSchema, type KydrixConfig, type KydrixSettings } from "./config.js";
 export { ERROR_CODES, errorCodeSchema, type ErrorCode } from "./error-codes.js";
 export {
   appendEvent,
@@ -28,7 +29,7 @@ export {
   type Phase,
   type TestResult,
 } from "./identifiers.js";
-export type { Problem, Result } from "./result.js";
+export { fail, ok, type Problem, type Result } from "./result.js";
 export { lockProject, readState, type ProjectLock } from "./state-file.js";
 export {
   projectPhase,
