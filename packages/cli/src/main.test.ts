@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readEvents, stateSchema } from "@kydrix/core";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { main, type Output } from "./main.js";
+import { main } from "./main.js";
+import type { Output } from "./output.js";
 
 let cwd: string;
 
@@ -19,6 +20,7 @@ const run = (args: string, folder = "."): Promise<Output> =>
     cwd: join(cwd, folder),
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
+    readInput: () => Promise.resolve(""),
   });
 
 async function errorCode(args: string, folder?: string): Promise<[number, string | undefined]> {
@@ -102,7 +104,16 @@ describe("init", () => {
     expect(exitCode).toBe(0);
     expect(stdout).toContain("not changed: docs/00-vision.md");
     expect((await readdir(join(cwd, "shop"))).toSorted()).toEqual(
-      [".kydrix", "docs", "kydrix.config.ts", "package.json", "tests"].toSorted(),
+      [
+        ".claude",
+        ".kydrix",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs",
+        "kydrix.config.ts",
+        "package.json",
+        "tests",
+      ].toSorted(),
     );
     expect(await read("shop/package.json")).toBe(manifest);
     expect(await read("shop/docs/00-vision.md")).toBe("My vision");

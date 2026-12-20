@@ -4,7 +4,7 @@ A framework for building websites with an AI, guided by someone who describes in
 
 Kydrix is not a new rendering engine: it is a layer on top of **Vite + React** with TypeScript, **React Router** and **Zod**. It adds what vibecoding lacks: a fixed workflow (documentation, tests, code, verification), the guards that enforce it, and a kit for AI agents.
 
-> **Status: in design.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev`, `build`, `verify` and `report` work so far, and the package on npm is a placeholder. The commands and examples below describe the intended behavior.
+> **Status: in design.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev`, `build`, `verify`, `report` and the kit for Claude Code work so far, and the package on npm is a placeholder. The commands and examples below describe the intended behavior.
 
 ## Why
 
@@ -31,7 +31,7 @@ cd my-site
 npx kydrix status
 ```
 
-`init` creates the project structure, the rules for the AI (`AGENTS.md`) and the kit for the chosen agent: Claude Code by default, Cursor or Copilot with `--agent`.
+`init` creates the project structure, the rules for the AI (`AGENTS.md`) and the kit for the chosen agent: Claude Code for now, Cursor and Copilot later.
 
 ## Lexical tests
 
@@ -59,7 +59,7 @@ Quoted terms that are not input values must exist in the project lexicon. In the
 | `kydrix tests generate` | has the AI draft the tests                                          |
 | `kydrix tests check`    | validates the tests and checks that they are red before development |
 | `kydrix confirm <ID>`   | records the confirmation of a requirement or test                   |
-| `kydrix reopen <ID>`    | takes a requirement back to phase 1                                 |
+| `kydrix reopen <ID>`    | takes a requirement back to phase 1; with `--new`, opens a new one  |
 | `kydrix dev`            | starts the development server                                       |
 | `kydrix build`          | builds the app and checks requirements and lexicon                  |
 | `kydrix verify`         | runs the tests and writes the report                                |
@@ -72,6 +72,8 @@ Quoted terms that are not input values must exist in the project lexicon. In the
 - **Skills**: teach the AI how to work in each phase.
 - **Agents**: separate the roles, so whoever writes the tests is not the one writing the code.
 - **Commands**: `/kydrix-status`, `/kydrix-next`, `/kydrix-new-requirement` and `/kydrix-fix`.
+
+Details are in [docs/agent-kit.md](docs/agent-kit.md).
 
 ## Visual suite
 

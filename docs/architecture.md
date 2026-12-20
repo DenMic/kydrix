@@ -32,7 +32,7 @@ The CLI, the hooks and the visual suite share the files in `.kydrix/`. Their for
 
 Event types and error codes are closed lists in `event-schema.ts` and `error-codes.ts`. The JSON Schema cannot express one rule, checked only by `core`: the project phase is the lowest phase among the requirements.
 
-The format of the project documentation is described in [documentation-format.md](documentation-format.md), the language of the tests in [lexical-tests.md](lexical-tests.md), the code of the app in [app-code.md](app-code.md), and the runs of the tests in [verification.md](verification.md).
+The format of the project documentation is described in [documentation-format.md](documentation-format.md), the language of the tests in [lexical-tests.md](lexical-tests.md), the code of the app in [app-code.md](app-code.md), the runs of the tests in [verification.md](verification.md), and the kit for AI agents in [agent-kit.md](agent-kit.md).
 
 ## Command line
 
@@ -42,7 +42,8 @@ Each subcommand is a module in `packages/cli/src/commands/` with a `run` functio
 - Exit codes: 0 success, 1 red gate or failed tests, 2 blocked action, 3 usage or configuration error, 4 project busy, 5 internal error.
 - `kydrix verify` starts Playwright in a process of its own. That process sends its progress to the CLI, the only one that writes events, state and report. The generated specs are in `.kydrix/cache/spec/` and contain only data.
 - `kydrix dev` and `kydrix build` start the React Router installed in the project, in a process of its own. `dev` does not lock the project, so other commands can run meanwhile. The Vite plugin tells it the address of the server, and stops the server when its parent ends.
-- `kydrix init` copies `packages/cli/templates/`: `workflow/` always, `app/` only for a new project. It never overwrites a file. A leading underscore in a template name becomes a dot, because npm does not publish every dotfile.
+- `kydrix hook` is the exception: its output follows the protocol of Claude Code. The rules of the guard are in `packages/cli/src/hooks/`.
+- `kydrix init` copies `packages/cli/templates/`, `workflow/` always and `app/` only for a new project, and the kit in `packages/agent-kit/templates/`. It never overwrites a file. A leading underscore in a template name becomes a dot, because npm does not publish every dotfile.
 
 To try the CLI from this repository, run `pnpm build` and then `node packages/kydrix/dist/bin.js`.
 

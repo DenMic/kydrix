@@ -10,9 +10,10 @@ function advance(state: State, { requirements }: Docs): { next: State; advanced:
   const phaseOf = (id: string): number => state.requirements[id]?.phase ?? 1;
   const active = requirements.filter(({ isRetired }) => !isRetired);
   const advanced = active.map(({ id }) => id).filter((id) => phaseOf(id) === 1);
-  const withoutRetired = requirements
-    .filter(({ isRetired }) => isRetired)
-    .reduce((current, { id }) => withRequirement(current, id, undefined), state);
+  // Also those opened with `reopen --new` and never written.
+  const withoutRetired = Object.keys(state.requirements)
+    .filter((id) => !active.some((requirement) => requirement.id === id))
+    .reduce((current, id) => withRequirement(current, id, undefined), state);
   const next = advanced.reduce((current, id) => {
     const tests = current.requirements[id]?.tests ?? [];
     return withRequirement(current, id, { phase: 2, tests });

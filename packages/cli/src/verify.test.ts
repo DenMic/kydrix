@@ -17,6 +17,7 @@ async function run(args: string): Promise<{ exitCode: number; errors: readonly P
     cwd,
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
+    readInput: () => Promise.resolve(""),
   });
   return JSON.parse(stdout) as { exitCode: number; errors: readonly Problem[] };
 }

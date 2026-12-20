@@ -1,6 +1,12 @@
 import { EXIT, type CommandResult } from "./command.js";
 import type { Problem } from "@kydrix/core";
 
+export type Output = {
+  readonly exitCode: number;
+  readonly stdout: string;
+  readonly stderr: string;
+};
+
 type Run = { readonly command: string; readonly durationMs: number };
 
 function formatProblem({ code, file, line, column, message, hint }: Problem): string {

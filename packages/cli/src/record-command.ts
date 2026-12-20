@@ -35,10 +35,14 @@ type Invocation = {
 const MAX_ERROR_LENGTH = 500;
 
 /** Writes the events of one command, which share the same run. */
-export function eventWriter(context: CommandContext, dir: string): Session["writeEvent"] {
+export function eventWriter(
+  context: CommandContext,
+  dir: string,
+  source: EventInput["source"] = "cli",
+): Session["writeEvent"] {
   const run = context.newRunId();
   return async (event) => {
-    const written = await appendEvent(dir, { ...event, run, source: "cli" }, { now: context.now });
+    const written = await appendEvent(dir, { ...event, run, source }, { now: context.now });
     if (!written.ok) throw new Error(written.problem.message);
   };
 }

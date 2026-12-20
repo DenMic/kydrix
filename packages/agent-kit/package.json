@@ -18,7 +18,8 @@
   },
   "files": [
     "dist",
-    "!dist/**/*.test.*"
+    "!dist/**/*.test.*",
+    "templates"
   ],
   "engines": {
     "node": ">=22.22.0"

@@ -1,17 +1,7 @@
-import { readState, type Phase, type State } from "@kydrix/core";
+import { readDocs, readState, type State } from "@kydrix/core";
 import { EXIT, stopped, type Command } from "../command.js";
 import { loadConfig } from "../load-config.js";
-
-const PHASES: Readonly<Record<Phase, { readonly title: string; readonly gate: string }>> = {
-  1: { title: "Documentation", gate: "kydrix docs check" },
-  2: { title: "Lexical tests", gate: "kydrix tests check" },
-  3: { title: "Development", gate: "kydrix verify" },
-  4: { title: "Verification", gate: "kydrix verify" },
-};
-
-function isFinished({ phase, requirements }: State): boolean {
-  return phase === 4 && Object.values(requirements).every(({ result }) => result === "green");
-}
+import { currentRequirement, describeRequirement, isFinished, PHASES } from "../project-summary.js";
 
 function requirementLines({ requirements }: State): string[] {
   const entries = Object.entries(requirements);
@@ -36,12 +26,16 @@ export const statusCommand: Command = {
     if (!config.ok) return stopped(EXIT.usage, config.problem);
     const { phase } = state.value;
     const { title, gate } = PHASES[phase];
+    const current = currentRequirement(state.value, await readDocs(cwd));
     return {
       exitCode: EXIT.ok,
       lines: [
         `${config.value.name}: phase ${String(phase)} of 4, ${title.toLowerCase()}`,
         "",
         ...requirementLines(state.value),
+        ...(current === undefined
+          ? []
+          : ["", `Work on: ${describeRequirement(state.value, current)}`]),
       ],
       state: state.value,
       ...(isFinished(state.value) ? {} : { nextStep: gate }),

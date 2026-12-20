@@ -24,6 +24,7 @@ async function run(args: string): Promise<Envelope> {
     cwd,
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
+    readInput: () => Promise.resolve(""),
   });
   return JSON.parse(stdout) as Envelope;
 }
@@ -151,6 +152,21 @@ describe("confirm and reopen", () => {
     expect((await run(`reopen ${ID}`)).exitCode).toBe(0);
     expect(await phaseOf(ID)).toBe(1);
     expect((await phaseChanges()).at(-1)).toEqual({ from: 2, to: 1, reason: "reopened" });
+  });
+
+  test("a new requirement is opened in phase 1, and can be abandoned", async () => {
+    expect((await run("reopen REQ-BLOG-01 --new")).exitCode).toBe(0);
+    expect(await phaseOf("REQ-BLOG-01")).toBe(1);
+    expect((await readState(cwd)).ok).toBe(true);
+    expect((await run("docs check")).errors).toEqual([]);
+    expect(await phaseOf("REQ-BLOG-01")).toBeUndefined();
+    expect(await phaseOf(ID)).toBe(2);
+  });
+
+  test.each([ID, "REQ-1", ""])("`reopen %s --new` is a usage error", async (id) => {
+    const { exitCode, errors } = await run(`reopen ${id} --new`);
+    expect(exitCode).toBe(3);
+    expect(errors).toMatchObject([{ code: "USAGE_INVALID" }]);
   });
 
   test.each(["confirm", "confirm REQ-CONT-09", "reopen", "reopen REQ-CONT-09"])(
