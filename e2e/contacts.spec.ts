@@ -55,9 +55,16 @@ test.describe("kydrix dev", () => {
   };
 
   test("the Contacts page follows its three criteria", async ({ page }) => {
+    // A library that Vite finds late makes it answer 504 and reload, and the page can stay without
+    // JavaScript. The cache of Vite is empty here, as after an installation.
+    const failed: string[] = [];
+    page.on("response", (response) => {
+      if (response.status() >= 400) failed.push(response.url());
+    });
     await page.goto(`${origin}/contacts`);
     const field = (name: string) => page.locator(`[data-kydrix="${name}"]`);
     await expect(field("Send")).toBeDisabled();
+    expect(failed).toEqual([]);
     await field("Name").fill("Mario Rossi");
     await field("Email").fill("mario@");
     await expect(field("Send")).toBeDisabled();

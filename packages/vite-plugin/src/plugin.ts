@@ -4,6 +4,12 @@ import type { Plugin, ViteDevServer } from "vite";
 import { checkApp } from "./check-app.js";
 import { isPageFile, writeRoutes } from "./routes.js";
 
+/**
+ * Named here so Vite prepares them before the first page. When it finds them later it reloads the
+ * page, and on a slow computer that page can stay without JavaScript.
+ */
+const BROWSER_LIBRARIES = ["zod", "kydrix/react", "kydrix/data"] as const;
+
 const describeProblem = ({ code, file, line, message, hint }: Problem): string =>
   `${code}  ${file}${line === undefined ? "" : `:${String(line)}`}\n  ${message}\n  ${hint}`;
 
@@ -71,6 +77,7 @@ export function kydrix(): Plugin {
     async config({ root: configured }) {
       root = resolve(configured ?? process.cwd());
       await updateRoutes(root);
+      return { optimizeDeps: { include: [...BROWSER_LIBRARIES] } };
     },
     configResolved({ command }) {
       isBuild = command === "build";
