@@ -31,7 +31,8 @@ async function verifyAll(
 ): Promise<readonly CommandResult[]> {
   const results: CommandResult[] = [];
   for (const req of ids) {
-    const input = { args: [], options: { req } };
+    // Failures are normal while the AI works, so here they are not repeated.
+    const input = { args: [], options: { req, "no-retries": true } };
     results.push(await verifyCommand.run({ ...context, cwd: dir }, input));
   }
   return results;

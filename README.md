@@ -58,7 +58,7 @@ Quoted terms that are not input values must exist in the project lexicon. In the
 | `kydrix docs check`     | validates the documentation                                         |
 | `kydrix tests generate` | has the AI draft the tests                                          |
 | `kydrix tests check`    | validates the tests and checks that they are red before development |
-| `kydrix confirm <ID>`   | records the confirmation of a requirement or test                   |
+| `kydrix confirm <ID>`   | records the confirmation of requirements or tests                   |
 | `kydrix reopen <ID>`    | takes a requirement back to phase 1; with `--new`, opens a new one  |
 | `kydrix dev`            | starts the development server                                       |
 | `kydrix build`          | builds the app and checks requirements and lexicon                  |

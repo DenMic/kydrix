@@ -145,5 +145,7 @@ test("the problems of the computer are explained", () => {
   expect(explainRunError('Fixture "app" timeout of 30000ms exceeded.', [])?.message).toContain(
     "in time",
   );
+  const stuck = explainRunError("\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m", []);
+  expect(stuck?.code).toBe("RUN_INTERRUPTED");
   expect(explainRunError("something else", [])).toBeUndefined();
 });

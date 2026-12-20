@@ -25,7 +25,7 @@ function unknownTerm(terms: readonly Term[], file: string, { text, line, column 
     line,
     column,
     message: `"${text}" is not in the lexicon.`,
-    hint: `${suggestion === "" ? "Add " : suggestion}"${text}" to ${LEXICON_FILE}.`,
+    hint: `${suggestion === "" ? "Add " : suggestion}"${text}" to ${LEXICON_FILE}, or remove the quotes if it is not a term.`,
   };
 }
 

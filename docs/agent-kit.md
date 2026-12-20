@@ -40,7 +40,7 @@ Skills and agents contain instructions only. The rules are in the CLI, and the h
 - The `implements` of the text being written counts too, so a page that is already done can be extended for a new requirement by adding its ID in the same edit.
 - A blocked write ends with exit code 2, and the AI reads what was blocked, why and what to do instead. The block is recorded in the event log as `hook.blocked`.
 - If the guard itself fails, for example because the state cannot be read, the write is blocked. This needs Claude Code 2.1.295 or later.
-- `kydrix confirm` always asks the person for permission, because only a person confirms.
+- `kydrix confirm` always asks the person for permission, because only a person confirms. The other `npx kydrix` commands and the skills of the phases are allowed in `.claude/settings.json`, once the person trusts the folder.
 
 ### Commands of the terminal
 

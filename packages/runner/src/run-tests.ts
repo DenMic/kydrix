@@ -83,6 +83,14 @@ export function explainRunError(message: string, browsers: readonly string[]): P
       hint: "Something may be slowing the computer down, such as an antivirus. Run the command again.",
     };
   }
+  if (/Test timeout of \d+ms exceeded/.test(message)) {
+    return {
+      code: "RUN_INTERRUPTED",
+      file: "build/server/index.js",
+      message: "A test stopped without a result, because the app or the browser did not answer.",
+      hint: "Run the command again. If it happens again, look for a page that never finishes loading, or for a program that slows the computer down, such as an antivirus.",
+    };
+  }
   if (!message.includes(APP_NOT_STARTED)) return undefined;
   return {
     code: "RUN_APP_NOT_STARTED",

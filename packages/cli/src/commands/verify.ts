@@ -93,16 +93,28 @@ async function verifyProject(
   return { exitCode: EXIT.red, lines, errors: problems, state: saved, nextStep };
 }
 
+/** Much faster when a test fails, but a flaky test looks red. */
+function withoutRetries(project: Project): Project {
+  const { settings } = project;
+  return { ...project, settings: { ...settings, test: { ...settings.test, retries: 0 } } };
+}
+
 /** The gate of phase 3: it runs the lexical tests in a real browser. */
 export const verifyCommand: Command = {
   name: GATE,
-  usage: "verify [--req <id>]",
+  usage: "verify [--req <id>] [--no-retries]",
   summary: "run the lexical tests and move green requirements to phase 4",
-  options: { req: { type: "string" } },
+  options: { req: { type: "string" }, "no-retries": { type: "boolean" } },
   maxArguments: 0,
-  run: (context, { options: { req } }) => {
-    const args = typeof req === "string" ? ["--req", req] : [];
-    return changeProject(context, { command: GATE, args }, (project) => {
+  run: (context, { options }) => {
+    const { req } = options;
+    const isOnce = options["no-retries"] === true;
+    const args = [
+      ...(typeof req === "string" ? ["--req", req] : []),
+      ...(isOnce ? ["--no-retries"] : []),
+    ];
+    return changeProject(context, { command: GATE, args }, (opened) => {
+      const project = isOnce ? withoutRetries(opened) : opened;
       const ids = findRequirements(project.state, req);
       if (ids.length > 0) return verifyProject(context, project, ids);
       const subject = typeof req === "string" ? req : "No requirement";

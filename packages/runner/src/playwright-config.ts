@@ -11,6 +11,9 @@ export default defineConfig({
   testMatch: "*.spec.mjs",
   outputDir,
   fullyParallel: true,
+  // More browsers at once save little time, and some antivirus programs then stop every local
+  // connection for many seconds, which makes good tests fail.
+  workers: 2,
   retries,
   // Every step has its own limit; this one only stops a test that hangs.
   timeout: 120_000,

@@ -1,4 +1,54 @@
+/* A plain, readable base. Change it freely: no test depends on it. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 8rem;
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+}
+
+[role="alert"] {
+  margin: 0.25rem 0 0;
+  color: light-dark(#b00020, #ff8a94);
 }

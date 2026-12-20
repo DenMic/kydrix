@@ -21,6 +21,7 @@ const hookSchema = z.object({
   onFailure: z.string().optional(),
 });
 const settingsSchema = z.object({
+  permissions: z.object({ allow: z.array(z.string()) }),
   hooks: z.record(
     z.string(),
     z.array(z.object({ matcher: z.string().optional(), hooks: z.array(hookSchema) })),
@@ -92,6 +93,14 @@ describe("the kit created by init", () => {
     // Without a list an agent has every tool, including the one that starts other agents.
     for (const { tools } of used) expect(tools).not.toMatch(/\bAgent\b|^$/);
     expect(used.find(({ name }) => name === "kydrix-verifier")?.tools).not.toMatch(/Edit|Write/);
+  });
+
+  test("the AI can use the CLI and the skills of the phases without asking", async () => {
+    const { permissions } = settingsSchema.parse(JSON.parse(await read(".claude/settings.json")));
+    const skills = PHASE_SKILLS.map((name) => `Skill(${name})`);
+    expect(permissions.allow.toSorted()).toEqual(
+      ["Bash(npx kydrix *)", "PowerShell(npx kydrix *)", ...skills].toSorted(),
+    );
   });
 
   test("the hooks call the CLI installed in the project", async () => {

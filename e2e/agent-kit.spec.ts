@@ -42,6 +42,17 @@ const edited = (file: string): object => ({
 });
 const bash = (command: string): object => ({ tool_name: "Bash", tool_input: { command } });
 
+/** How many times the last check ran the test of the email. */
+function attempts(): number | undefined {
+  const report = JSON.parse(readFileSync(join(project, ".kydrix/report/latest.json"), "utf8")) as {
+    readonly tests: readonly {
+      readonly id: string;
+      readonly runs: readonly { readonly attempts: number }[];
+    }[];
+  };
+  return report.tests.find(({ id }) => id === "T-CONT-02")?.runs[0]?.attempts;
+}
+
 test.beforeEach(() => {
   project = copyExample();
 });
@@ -50,9 +61,10 @@ test.afterEach(() => {
 });
 
 test("during development the AI changes the code, never the tests", () => {
-  replaceIn(join(project, "kydrix.config.ts"), "test: {", "test: { timeoutMs: 2000, retries: 0,");
+  replaceIn(join(project, "kydrix.config.ts"), "test: {", "test: { timeoutMs: 2000, retries: 1,");
   replaceIn(join(project, DATA), "Enter a valid email", "Wrong email");
   spawnSync(process.execPath, [BIN, "verify"], { cwd: project });
+  expect(attempts()).toBe(2);
 
   expect(hook("SessionStart", "context", {}).stdout).toContain(
     "Work on: REQ-CONT-01 (phase 3, red)",
@@ -67,6 +79,8 @@ test("during development the AI changes the code, never the tests", () => {
   const red = hook("PostToolUse", "after-edit", edited(DATA));
   expect(red.status).toBe(2);
   expect(red.stderr).toContain("T-CONT-02");
+  // The whole check repeats a failed test, the hook does not: the AI would wait too long.
+  expect(attempts()).toBe(1);
 
   replaceIn(join(project, DATA), "Wrong email", "Enter a valid email");
   const green = hook("PostToolUse", "after-edit", edited(DATA));

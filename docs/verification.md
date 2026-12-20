@@ -22,7 +22,7 @@ The first time, install the browser. If it is missing, `kydrix verify` prints th
 | `invalid`         | the test is wrong, not confirmed or cannot run     | correct the test and run the checks |
 | `flaky`           | the test failed, then passed when it was repeated  | find the cause; never skip the test |
 
-A test that fails runs again, twice by default, only to tell `red` from `flaky`. A flaky test never opens the gate.
+A test that fails runs again, twice by default, only to tell `red` from `flaky`. `kydrix verify --no-retries` never repeats a test: it is faster, but a flaky test looks red. The hook that runs after each change of the AI uses it. A flaky test never opens the gate. At most two browsers run at the same time.
 
 ## Report
 

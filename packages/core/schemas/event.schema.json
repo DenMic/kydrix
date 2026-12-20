@@ -1492,6 +1492,7 @@
                 "RUN_STEP_NOT_SUPPORTED",
                 "RUN_BROWSER_MISSING",
                 "RUN_REPORT_MISSING",
+                "RUN_INTERRUPTED",
                 "RUN_APP_NOT_STARTED"
               ]
             },
