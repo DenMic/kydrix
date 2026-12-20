@@ -5,8 +5,10 @@ import { confirmCommand } from "./commands/confirm.js";
 import { devCommand } from "./commands/dev.js";
 import { docsCheckCommand } from "./commands/docs-check.js";
 import { initCommand } from "./commands/init.js";
+import { reportCommand } from "./commands/report.js";
 import { reopenCommand } from "./commands/reopen.js";
 import { statusCommand } from "./commands/status.js";
+import { verifyCommand } from "./commands/verify.js";
 import { testsCheckCommand } from "./commands/tests-check.js";
 import { formatJson, formatText } from "./output.js";
 import { CLI_VERSION } from "./version.js";
@@ -18,6 +20,8 @@ const COMMANDS: readonly Command[] = [
   testsCheckCommand,
   devCommand,
   buildCommand,
+  verifyCommand,
+  reportCommand,
   confirmCommand,
   reopenCommand,
 ];

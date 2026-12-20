@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "at": "2026-12-20T14:20:41.903+01:00",
+  "durationMs": 4418,
+  "tests": [
+    {
+      "id": "T-CONT-01",
+      "title": "Sending a valid message",
+      "file": "tests/lexical/contacts.tdl",
+      "line": 3,
+      "covers": [
+        {
+          "requirement": "REQ-CONT-01",
+          "criterion": 1
+        }
+      ],
+      "result": "green",
+      "runs": [
+        {
+          "browser": "chromium",
+          "result": "green",
+          "attempts": 1,
+          "steps": [
+            {
+              "index": 1,
+              "text": "I open the page \"Contacts\"",
+              "line": 6,
+              "result": "green",
+              "durationMs": 71
+            },
+            {
+              "index": 2,
+              "text": "I type \"Mario Rossi\" in the field \"Name\"",
+              "line": 7,
+              "result": "green",
+              "durationMs": 38
+            },
+            {
+              "index": 3,
+              "text": "I type \"mario@example.com\" in the field \"Email\"",
+              "line": 8,
+              "result": "green",
+              "durationMs": 10
+            },
+            {
+              "index": 4,
+              "text": "I type \"I would like a quote\" in the field \"Message\"",
+              "line": 9,
+              "result": "green",
+              "durationMs": 11
+            },
+            {
+              "index": 5,
+              "text": "I press the button \"Send\"",
+              "line": 10,
+              "result": "green",
+              "durationMs": 51
+            },
+            {
+              "index": 6,
+              "text": "I see the text \"Thanks, we will get back to you soon\"",
+              "line": 11,
+              "result": "green",
+              "durationMs": 49
+            },
+            {
+              "index": 7,
+              "text": "there is 1 \"Message\" with email \"mario@example.com\"",
+              "line": 12,
+              "result": "green",
+              "durationMs": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-CONT-02",
+      "title": "Email that is not valid",
+      "file": "tests/lexical/contacts.tdl",
+      "line": 14,
+      "covers": [
+        {
+          "requirement": "REQ-CONT-01",
+          "criterion": 2
+        }
+      ],
+      "result": "green",
+      "runs": [
+        {
+          "browser": "chromium",
+          "result": "green",
+          "attempts": 1,
+          "steps": [
+            {
+              "index": 1,
+              "text": "I open the page \"Contacts\"",
+              "line": 17,
+              "result": "green",
+              "durationMs": 68
+            },
+            {
+              "index": 2,
+              "text": "I type \"Mario Rossi\" in the field \"Name\"",
+              "line": 18,
+              "result": "green",
+              "durationMs": 40
+            },
+            {
+              "index": 3,
+              "text": "I type \"mario@\" in the field \"Email\"",
+              "line": 19,
+              "result": "green",
+              "durationMs": 10
+            },
+            {
+              "index": 4,
+              "text": "I type \"I would like a quote\" in the field \"Message\"",
+              "line": 20,
+              "result": "green",
+              "durationMs": 11
+            },
+            {
+              "index": 5,
+              "text": "I press the button \"Send\"",
+              "line": 21,
+              "result": "green",
+              "durationMs": 48
+            },
+            {
+              "index": 6,
+              "text": "I see the text \"Enter a valid email\"",
+              "line": 22,
+              "result": "green",
+              "durationMs": 40
+            },
+            {
+              "index": 7,
+              "text": "there are 0 \"Message\"",
+              "line": 23,
+              "result": "green",
+              "durationMs": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-CONT-03",
+      "title": "Empty fields",
+      "file": "tests/lexical/contacts.tdl",
+      "line": 25,
+      "covers": [
+        {
+          "requirement": "REQ-CONT-01",
+          "criterion": 3
+        }
+      ],
+      "result": "green",
+      "runs": [
+        {
+          "browser": "chromium",
+          "result": "green",
+          "attempts": 1,
+          "steps": [
+            {
+              "index": 1,
+              "text": "I open the page \"Contacts\"",
+              "line": 28,
+              "result": "green",
+              "durationMs": 54
+            },
+            {
+              "index": 2,
+              "text": "I type \"Mario Rossi\" in the field \"Name\"",
+              "line": 29,
+              "result": "green",
+              "durationMs": 37
+            },
+            {
+              "index": 3,
+              "text": "I type \"mario@example.com\" in the field \"Email\"",
+              "line": 30,
+              "result": "green",
+              "durationMs": 9
+            },
+            {
+              "index": 4,
+              "text": "the button \"Send\" is disabled",
+              "line": 31,
+              "result": "green",
+              "durationMs": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-CONT-01",
+      "title": "Sending a message",
+      "criteria": [
+        {
+          "number": 1,
+          "text": "With \"Name\", \"Email\" and \"Message\" filled in, the button \"Send\" saves one \"Message\" and shows the text \"Thanks, we will get back to you soon\".",
+          "tests": [
+            "T-CONT-01"
+          ],
+          "result": "green"
+        },
+        {
+          "number": 2,
+          "text": "With \"Name\" and \"Message\" filled in and an \"Email\" that is not valid, the button \"Send\" saves no \"Message\" and shows the text \"Enter a valid email\".",
+          "tests": [
+            "T-CONT-02"
+          ],
+          "result": "green"
+        },
+        {
+          "number": 3,
+          "text": "With \"Name\", \"Email\" or \"Message\" empty, the button \"Send\" is disabled.",
+          "tests": [
+            "T-CONT-03"
+          ],
+          "result": "green"
+        }
+      ]
+    }
+  ]
+}

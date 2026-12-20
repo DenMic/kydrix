@@ -140,6 +140,20 @@ function checkMissingPages(modules: readonly Module[], { terms }: Docs): Problem
     }));
 }
 
+/** The files in app/ that say they implement at least one of these requirements. */
+export async function findImplementations(
+  projectDir: string,
+  requirements: readonly string[],
+): Promise<string[]> {
+  const isWanted = ({ value }: Literal): boolean =>
+    value !== undefined && requirements.includes(value);
+  return (await readModules(projectDir))
+    .filter(({ facts: { commented, declarations } }) =>
+      [...commented, ...declarations.flatMap((own) => own.implements ?? [])].some(isWanted),
+    )
+    .map(({ file }) => file);
+}
+
 /** Compares the code in app/ with the lexicon and the requirements, without running it. */
 export async function checkApp(projectDir: string): Promise<Problem[]> {
   const [docs, modules] = await Promise.all([readDocs(projectDir), readModules(projectDir)]);
