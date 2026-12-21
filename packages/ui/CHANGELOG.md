@@ -1,5 +1,11 @@
 # @kydrix/ui
 
+## 0.1.0-beta.1
+
+### Patch Changes
+
+- @kydrix/core@0.1.0-beta.1
+
 ## 0.1.0-beta.0
 
 ### Patch Changes
