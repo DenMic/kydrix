@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/logo.png" alt="Kydrix, AI-guided web framework" width="480">
+</p>
+
 # Kydrix
 
 A framework for building websites with an AI, guided by someone who describes in plain words what they want.
@@ -5,6 +9,8 @@ A framework for building websites with an AI, guided by someone who describes in
 Kydrix is not a new rendering engine: it is a layer on top of **Vite + React** with TypeScript, **React Router** and **Zod**. It adds what vibecoding lacks: a fixed workflow (documentation, tests, code, verification), the guards that enforce it, and a kit for AI agents.
 
 > **Status: beta.** Only `init`, `status`, `docs check`, `tests check`, `confirm`, `reopen`, `dev`, `build`, `verify`, `report` and the kit for Claude Code work so far, and the beta is on npm as `kydrix@beta`. The other commands and examples below describe the intended behavior.
+
+The [Kydrix website](https://kydrix-site.vercel.app/) is built with Kydrix: it was made from an empty project with the beta, through Claude Code.
 
 ## Why
 
