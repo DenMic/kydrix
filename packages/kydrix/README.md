@@ -6,6 +6,8 @@ Kydrix is a layer on top of Vite, React, React Router and Zod. It adds a fixed w
 
 > This is a beta: commands and files can change between versions.
 
+The [Kydrix website](https://kydrix-site.vercel.app/) is built with Kydrix.
+
 ## Start
 
 You need Node.js 22.22 or later and [Claude Code](https://code.claude.com).
