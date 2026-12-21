@@ -1,5 +1,20 @@
 # kydrix
 
+## 0.1.0-beta.1
+
+### Patch Changes
+
+- 6854cf5: Every package has a README for npm.
+- @kydrix/agent-kit@0.1.0-beta.1
+  - @kydrix/cli@0.1.0-beta.1
+  - @kydrix/core@0.1.0-beta.1
+  - @kydrix/data@0.1.0-beta.1
+  - @kydrix/react@0.1.0-beta.1
+  - @kydrix/runner@0.1.0-beta.1
+  - @kydrix/tdl@0.1.0-beta.1
+  - @kydrix/ui@0.1.0-beta.1
+  - @kydrix/vite-plugin@0.1.0-beta.1
+
 ## 0.1.0-beta.0
 
 ### Minor Changes

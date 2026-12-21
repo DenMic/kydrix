@@ -1,6 +1,6 @@
 {
   "name": "@kydrix/core",
-  "version": "0.1.0-beta.0",
+  "version": "0.1.0-beta.1",
   "description": "Lexicon, requirements, state, events and gates. No browser dependency.",
   "license": "MIT",
   "repository": {
