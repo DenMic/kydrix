@@ -1,5 +1,18 @@
 # @kydrix/cli
 
+## 0.1.0-beta.3
+
+### Patch Changes
+
+- @kydrix/agent-kit@0.1.0-beta.3
+  - @kydrix/core@0.1.0-beta.3
+  - @kydrix/data@0.1.0-beta.3
+  - @kydrix/react@0.1.0-beta.3
+  - @kydrix/runner@0.1.0-beta.3
+  - @kydrix/tdl@0.1.0-beta.3
+  - @kydrix/ui@0.1.0-beta.3
+  - @kydrix/vite-plugin@0.1.0-beta.3
+
 ## 0.1.0-beta.2
 
 ### Patch Changes

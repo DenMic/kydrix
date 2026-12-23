@@ -1,5 +1,23 @@
 # kydrix
 
+## 0.1.0-beta.3
+
+### Minor Changes
+
+- 9298c97: Add `kydrix ui`: a board in the browser that shows the phases, the requirements, the tests and the history of the project in real time. From the board you can run the gates, confirm what you have read, reopen a requirement by dragging it back, put the cards in order and add notes. In the chat beside it you work with the agent, through the Claude Code installed on your computer: you see each step, answer its permissions, stop it and drag cards and tests into the message. You can hide the chat or change its width. The kit now asks the agent to write one requirement for each thing a visitor can do or see, and to show you the list first.
+
+### Patch Changes
+
+- @kydrix/agent-kit@0.1.0-beta.3
+  - @kydrix/cli@0.1.0-beta.3
+  - @kydrix/core@0.1.0-beta.3
+  - @kydrix/data@0.1.0-beta.3
+  - @kydrix/react@0.1.0-beta.3
+  - @kydrix/runner@0.1.0-beta.3
+  - @kydrix/tdl@0.1.0-beta.3
+  - @kydrix/ui@0.1.0-beta.3
+  - @kydrix/vite-plugin@0.1.0-beta.3
+
 ## 0.1.0-beta.2
 
 ### Patch Changes
