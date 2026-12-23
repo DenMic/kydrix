@@ -119,6 +119,24 @@ describe("init", () => {
     expect(await read("shop/docs/00-vision.md")).toBe("My vision");
   });
 
+  test("creates a project in a folder where Claude Code has saved only its own settings", async () => {
+    // Claude Code creates .claude/ when the person allows a command for good, before init runs.
+    const local = '{ "permissions": { "allow": ["Bash(npx kydrix *)"] } }';
+    await writeProjectFile("site/.claude/settings.local.json", local);
+    const { exitCode, stdout } = await run("init .", "site");
+    expect(exitCode).toBe(0);
+    expect(stdout).toContain("Created the project site.");
+    expect(await read("site/.claude/settings.local.json")).toBe(local);
+    expect(await read("site/.claude/settings.json")).toContain("kydrix");
+    expect(await read("site/package.json")).toContain('"name": "site"');
+  });
+
+  test("still refuses a folder with other files, also next to .claude/", async () => {
+    await writeProjectFile("notes/.claude/settings.local.json", "{}");
+    await writeProjectFile("notes/todo.txt", "milk");
+    expect(await errorCode("init notes")).toEqual([3, "INIT_TARGET_NOT_EMPTY"]);
+  });
+
   test("refuses a folder with other content and leaves it as it was", async () => {
     await writeProjectFile("notes/todo.txt", "milk");
     expect(await errorCode("init notes")).toEqual([3, "INIT_TARGET_NOT_EMPTY"]);
