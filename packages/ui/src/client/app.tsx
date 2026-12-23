@@ -1,12 +1,13 @@
 import { useCallback, useState, type ReactElement } from "react";
-import type { Board } from "../board.js";
+import type { Board, BoardRequirement } from "../board.js";
+import { Canvas } from "./canvas.js";
+import { CommandResult } from "./command-result.js";
 import { Details } from "./details.js";
 import { History } from "./history.js";
-import { NextStep } from "./next-step.js";
-import { PhasesView } from "./phases-view.js";
-import { RequirementsView } from "./requirements-view.js";
+import { ReopenDialog } from "./reopen-dialog.js";
 import { TopBar, type View } from "./top-bar.js";
 import { useBoard, type Connection } from "./use-board.js";
+import { CommandsContext, useCommandRunner } from "./use-commands.js";
 
 function Notice({ problem, isConnected }: Connection): ReactElement | null {
   if (!isConnected) {
@@ -35,34 +36,47 @@ type ScreenProps = {
   readonly token: string;
 };
 
+type Chosen = readonly [BoardRequirement | undefined, (id: string) => void, () => void];
+
+/** A requirement picked by a person, always as it is on the last board. */
+function useChosen({ requirements }: Board): Chosen {
+  const [chosen, choose] = useState<string>();
+  const clear = useCallback(() => {
+    choose(undefined);
+  }, []);
+  return [requirements.find(({ id }) => id === chosen), choose, clear];
+}
+
 function Screen({ board, connection, token }: ScreenProps): ReactElement {
   const [view, setView] = useState<View>("phases");
-  const [selected, setSelected] = useState<string>();
-  const close = useCallback(() => {
-    setSelected(undefined);
-  }, []);
-  const requirement = board.requirements.find(({ id }) => id === selected);
-  const ofBoard = { board, selected: requirement?.id, onOpen: setSelected };
+  const [requirement, open, close] = useChosen(board);
+  const [toReopen, askToReopen, stopAsking] = useChosen(board);
   return (
     <div className="app">
       <TopBar project={board.project} view={view} onView={setView} />
       <Notice {...connection} />
+      <CommandResult />
       <main>
-        <div className="board">
-          <NextStep {...ofBoard} />
-          {view === "phases" ? <PhasesView {...ofBoard} /> : <RequirementsView {...ofBoard} />}
-        </div>
+        <Canvas
+          board={board}
+          view={view}
+          selected={requirement?.id}
+          onOpen={open}
+          onReopen={askToReopen}
+        />
         {requirement !== undefined && (
           <Details
             key={requirement.id}
             requirement={requirement}
             history={board.history}
             token={token}
+            onReopen={askToReopen}
             onClose={close}
           />
         )}
       </main>
       <History history={board.history} damagedLines={board.damagedLines} />
+      <ReopenDialog requirement={toReopen} onClose={stopAsking} />
     </div>
   );
 }
@@ -70,7 +84,12 @@ function Screen({ board, connection, token }: ScreenProps): ReactElement {
 /** Shows the last board received, or why there is none. */
 export function App({ token }: { readonly token: string }): ReactElement {
   const connection = useBoard(token);
+  const commands = useCommandRunner(token);
   const { board } = connection;
   if (board === undefined) return <Notice {...connection} />;
-  return <Screen board={board} connection={connection} token={token} />;
+  return (
+    <CommandsContext value={commands}>
+      <Screen board={board} connection={connection} token={token} />
+    </CommandsContext>
+  );
 }

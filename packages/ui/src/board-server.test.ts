@@ -3,7 +3,7 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import type { BoardMessage } from "./board.js";
+import type { BoardMessage, CommandOutcome } from "./board.js";
 import { startBoardServer, type BoardServer } from "./board-server.js";
 
 const TOKEN = "secret";
@@ -12,6 +12,7 @@ let server: BoardServer;
 let origin: string;
 let project: string;
 let hasError: boolean;
+let commands: (readonly string[])[];
 
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), "kydrix-ui-"));
@@ -20,12 +21,17 @@ beforeEach(async () => {
   await writeFile(join(dir, ".kydrix", "report", "T-CONT-01.png"), "image");
   project = "first";
   hasError = false;
+  commands = [];
+  const runCommand = (args: readonly string[]): Promise<CommandOutcome> => {
+    commands.push(args);
+    return Promise.resolve({ isGreen: true, problems: [] });
+  };
   const readBoard = (): Promise<BoardMessage> => {
     if (hasError) return Promise.reject(new Error("The disk is full"));
     const nothing = { phases: [], requirements: [], history: [], damagedLines: 0 };
     return Promise.resolve({ kind: "board", board: { project, ...nothing } });
   };
-  server = await startBoardServer({ dir, token: TOKEN, readBoard });
+  server = await startBoardServer({ dir, token: TOKEN, readBoard, runCommand });
   origin = new URL(server.url).origin;
 });
 afterEach(async () => {
@@ -95,4 +101,17 @@ test("an unexpected error reaches the page, which recovers by itself", async () 
   expect(await next()).toMatchObject({ kind: "problem", problem: { message: "The disk is full" } });
   hasError = false;
   expect(await next()).toMatchObject({ kind: "board" });
+});
+
+test("runs only the commands of the board, and only with the token", async () => {
+  const send = (body: string, token = TOKEN): Promise<Response> =>
+    fetch(`${origin}/project/command?token=${token}`, { method: "POST", body });
+  expect((await send('["verify"]', "wrong")).status).toBe(403);
+  expect((await send('["init", "."]')).status).toBe(400);
+  expect((await send("not JSON")).status).toBe(400);
+  expect(await status(`/project/command?token=${TOKEN}`)).toBe(405);
+  expect(commands).toEqual([]);
+  const response = await send('["confirm", "REQ-CONT-01"]');
+  expect(await response.json()).toEqual({ isGreen: true, problems: [] });
+  expect(commands).toEqual([["confirm", "REQ-CONT-01"]]);
 });

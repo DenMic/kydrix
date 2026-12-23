@@ -121,8 +121,9 @@ test("a phase has the worst color of its requirements, or grey without any", () 
 
 test("a requirement written but unknown to the state starts in phase 1", () => {
   const empty = stateSchema.parse({ version: 1, phase: 1, requirements: {} });
-  const board = toBoard({ ...input(), state: empty });
+  const board = toBoard({ ...input(), state: empty, current: undefined });
   expect(board.requirements).toMatchObject([{ id: ID, phase: 1, title: "Sending a message" }]);
+  expect(board.current).toBe(ID);
 });
 
 test("a retired requirement is not on the board", () => {

@@ -75,7 +75,7 @@ main {
   display: grid;
   grid-template-columns: repeat(4, minmax(200px, 1fr));
   gap: 44px;
-  min-height: min(560px, calc(100% - 66px));
+  min-height: min(560px, calc(100vh - 234px));
 }
 
 .phase {
@@ -163,6 +163,29 @@ main {
   overflow-wrap: anywhere;
 }
 
+.card {
+  touch-action: pan-y;
+}
+
+/* The board stays usable while the cards travel. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Under the pointer, but it lets the pointer see the phase below. */
+.is-dragged {
+  position: relative;
+  z-index: 2;
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+  pointer-events: none;
+}
+
+.is-over {
+  border-color: var(--accent);
+}
+
 .is-working {
   border-color: var(--accent);
   animation: working 1.8s ease-in-out infinite;
@@ -175,9 +198,85 @@ main {
 }
 
 .gate {
-  padding-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
   border-top: 1px solid var(--line);
+  background: transparent;
   color: var(--muted);
+  text-align: left;
+}
+
+button.gate:hover:enabled {
+  color: var(--text);
+}
+
+.canvas {
+  position: relative;
+}
+
+.board > .notice {
+  margin: 0 0 22px;
+}
+
+.add-note {
+  margin-left: auto;
+}
+
+/* The list covers the phases, so only the notes catch the pointer. */
+.notes {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 4px 6px 10px;
+  border-radius: 4px 4px 16px 4px;
+  background: var(--note);
+  box-shadow: var(--shadow);
+  color: var(--note-text);
+  pointer-events: auto;
+}
+
+.note-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.note button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+}
+
+.note .note-handle {
+  flex: 1;
+  cursor: grab;
+  text-align: left;
+  touch-action: none;
+}
+
+.note textarea {
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.note ::placeholder {
+  color: inherit;
+  opacity: 0.75;
 }
 
 .requirements {

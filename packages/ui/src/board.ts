@@ -4,7 +4,15 @@ import type { Phase, Problem, TestResult } from "@kydrix/core";
 export type Status = "green" | "yellow" | "red" | "grey";
 
 /** What a person can do now, and the command that does it. */
-export type NextAction = { readonly text: string; readonly command: string };
+export type NextAction = {
+  readonly text: string;
+  readonly command: string;
+  /** What the board can run by itself. Absent when the command is for the agent. */
+  readonly args?: readonly string[];
+};
+
+/** What a command started from the board answered. */
+export type CommandOutcome = { readonly isGreen: boolean; readonly problems: readonly Problem[] };
 
 export type BoardStep = { readonly text: string; readonly result?: TestResult };
 
