@@ -10,6 +10,8 @@ export type InitTarget = {
 };
 
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
+/** A new folder can already have these: Claude Code writes .claude/ when a permission is saved. */
+const ALLOWED = [".git", ".claude"];
 
 async function usesReactRouter(dir: string): Promise<boolean> {
   const path = join(dir, "package.json");
@@ -45,7 +47,7 @@ export async function findInitTarget(cwd: string, argument: string): Promise<Res
     });
   }
   if (await usesReactRouter(dir)) return ok({ kind: "existing", dir, name });
-  const isFree = !existsSync(dir) || (await readdir(dir)).every((entry) => entry === ".git");
+  const isFree = !existsSync(dir) || (await readdir(dir)).every((entry) => ALLOWED.includes(entry));
   if (isFree && NAME.test(name)) return ok({ kind: "new", dir, name });
   return fail({
     code: "INIT_TARGET_NOT_EMPTY",
