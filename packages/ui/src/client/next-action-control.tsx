@@ -7,13 +7,15 @@ export const isConfirmation = ({ args }: NextAction): boolean => args?.[0] === "
 
 type Props = { readonly action: NextAction };
 
-/**
- * A button for the gates, and a text to copy for the agent. Confirmations are left out: their
- * button is only beside the text to read.
- */
-export function NextActionControl({ action }: Props): ReactElement | null {
+/** The text to copy for the agent, if it is its turn, and a button for the gate. */
+export function NextActionControl({ action }: Props): ReactElement {
   const { command, args } = action;
-  if (args === undefined) return <CommandLine command={command} />;
-  if (isConfirmation(action)) return null;
-  return <RunButton args={args}>Run {command.replace("npx ", "")}</RunButton>;
+  return (
+    <>
+      {command.startsWith("/") && <CommandLine command={command} />}
+      {args !== undefined && !isConfirmation(action) && (
+        <RunButton args={args}>Run kydrix {args.join(" ")}</RunButton>
+      )}
+    </>
+  );
 }

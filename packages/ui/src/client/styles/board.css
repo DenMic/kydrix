@@ -206,8 +206,17 @@ main {
   text-align: left;
 }
 
-button.gate:hover:enabled {
+button.gate {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   color: var(--text);
+  text-align: center;
+}
+
+button.gate:hover:enabled {
+  border-color: var(--accent);
 }
 
 .canvas {

@@ -114,6 +114,11 @@ describe("the color of a requirement", () => {
   });
 });
 
+test("in development the gate can always be tried, because the code could be ready", () => {
+  expect(only({ phase: 3 }).action?.args).toEqual(["verify"]);
+  expect(only({ phase: 3, result: "red" }).action?.args).toEqual(["verify"]);
+});
+
 test("a phase has the worst color of its requirements, or grey without any", () => {
   const { phases } = toBoard(input({ phase: 3, result: "red" }));
   expect(phases.map(({ status }) => status)).toEqual(["grey", "grey", "red", "grey"]);

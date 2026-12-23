@@ -6,8 +6,9 @@ export type Status = "green" | "yellow" | "red" | "grey";
 /** What a person can do now, and the command that does it. */
 export type NextAction = {
   readonly text: string;
+  /** For the terminal, or for the agent when it starts with a slash. */
   readonly command: string;
-  /** What the board can run by itself. Absent when the command is for the agent. */
+  /** What the board can run by itself, also after the work of the agent. */
   readonly args?: readonly string[];
 };
 

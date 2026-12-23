@@ -7,6 +7,13 @@ const kydrix = (text: string, ...args: readonly string[]): NextAction => ({
   args,
 });
 
+/** The code can be ready without the agent, so the gate is always there to try. */
+const withAgent = (text: string, command: string): NextAction => ({
+  text,
+  command,
+  args: ["verify"],
+});
+
 export type Judgement = {
   readonly status: Status;
   readonly note: string;
@@ -45,7 +52,7 @@ function waitForGate({ state: { phase }, lastGate }: Evidence): Judgement {
 
 function judgeResult({ state: { phase, result }, tests }: Evidence): Judgement {
   if (result === undefined) {
-    const action = { text: "Develop it with the agent", command: "/kydrix-next" };
+    const action = withAgent("Develop it with the agent, then verify it", "/kydrix-next");
     return { status: "yellow", note: "To develop", action };
   }
   const green = tests.filter((test) => test.result === "green").length;
@@ -55,7 +62,7 @@ function judgeResult({ state: { phase, result }, tests }: Evidence): Judgement {
     const action = kydrix("Verify it", "verify");
     return { status: "yellow", note: "To verify", action };
   }
-  const action = { text: "Fix it with the agent", command: "/kydrix-fix" };
+  const action = withAgent("Fix it with the agent, then verify it", "/kydrix-fix");
   return result === "flaky"
     ? { status: "yellow", note: "A test is not stable", action }
     : { status: "red", note: summary, action };

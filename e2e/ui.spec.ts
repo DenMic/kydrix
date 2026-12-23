@@ -120,8 +120,17 @@ test("a card goes back only after a confirmation, and never forward", async ({ p
   await expect(reopened).toBeVisible();
   // The gate is the only way forward.
   await refusal.getByRole("button", { name: "Run kydrix docs check" }).click();
-  await expect(card(phase(page, "Lexical tests"), title)).toBeVisible();
+  const inTests = card(phase(page, "Lexical tests"), title);
+  await expect(inTests).toBeVisible();
   await expect(refusal).toHaveCount(0);
+
+  await drag(page, inTests, phase(page, "Verification"));
+  await refusal.getByRole("button", { name: "Run kydrix tests check" }).click();
+  const inDevelopment = card(phase(page, "Development"), title);
+  await expect(inDevelopment).toBeVisible();
+  await drag(page, inDevelopment, phase(page, "Verification"));
+  await refusal.getByRole("button", { name: "Run kydrix verify" }).click();
+  await expect(verified).toBeVisible({ timeout: 60_000 });
 });
 
 test("a person reads and confirms from the board, and sees what a gate found", async ({ page }) => {

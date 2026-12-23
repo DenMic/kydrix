@@ -96,7 +96,7 @@ function Actions({ requirement, onReopen }: Props): ReactElement {
         {action !== undefined && args !== undefined && (
           <RunButton args={args}>
             {!isConfirmation(action)
-              ? "Run it"
+              ? `Run kydrix ${args.join(" ")}`
               : args.length > 2
                 ? "I read them, confirm"
                 : "I read it, confirm"}
