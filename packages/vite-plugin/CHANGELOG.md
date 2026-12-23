@@ -1,5 +1,11 @@
 # @kydrix/vite-plugin
 
+## 0.1.0-beta.2
+
+### Patch Changes
+
+- @kydrix/core@0.1.0-beta.2
+
 ## 0.1.0-beta.1
 
 ### Patch Changes

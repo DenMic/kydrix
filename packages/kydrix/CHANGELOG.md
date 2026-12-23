@@ -1,5 +1,20 @@
 # kydrix
 
+## 0.1.0-beta.2
+
+### Patch Changes
+
+- 526ee71: `kydrix init .` accepts a folder where Claude Code has already saved its settings in `.claude/`.
+- @kydrix/agent-kit@0.1.0-beta.2
+  - @kydrix/cli@0.1.0-beta.2
+  - @kydrix/core@0.1.0-beta.2
+  - @kydrix/data@0.1.0-beta.2
+  - @kydrix/react@0.1.0-beta.2
+  - @kydrix/runner@0.1.0-beta.2
+  - @kydrix/tdl@0.1.0-beta.2
+  - @kydrix/ui@0.1.0-beta.2
+  - @kydrix/vite-plugin@0.1.0-beta.2
+
 ## 0.1.0-beta.1
 
 ### Patch Changes
