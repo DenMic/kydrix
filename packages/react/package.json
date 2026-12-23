@@ -1,6 +1,6 @@
 {
   "name": "@kydrix/react",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "page() and the React helpers that end up in the browser bundle.",
   "license": "MIT",
   "repository": {

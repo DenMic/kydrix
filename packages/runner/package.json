@@ -1,6 +1,6 @@
 {
   "name": "@kydrix/runner",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Compiles lexical tests into Playwright specs and reports their results.",
   "license": "MIT",
   "repository": {
