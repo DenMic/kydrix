@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactElement } from "react";
 import type { BoardRequirement, HistoryEntry } from "../board.js";
+import { requirementTopic } from "./chat-context.js";
 import { CommandLine } from "./command-line.js";
 import { HistoryLine } from "./history.js";
 import { isConfirmation } from "./next-action-control.js";
@@ -7,6 +8,7 @@ import { PHASE_TEXTS } from "./phases.js";
 import { RunButton } from "./run-button.js";
 import { StatusDot } from "./status-dot.js";
 import { TestCard } from "./test-card.js";
+import { useChat } from "./use-chat.js";
 
 const TABS = ["Summary", "Tests", "History"] as const;
 type Tab = (typeof TABS)[number];
@@ -84,6 +86,26 @@ function useEscape(onEscape: () => void): void {
   }, [onEscape]);
 }
 
+/** Opens the chat on this requirement, with the command for its next step. */
+function AskAgent(requirement: BoardRequirement): ReactElement {
+  const { prepare } = useChat();
+  const command = requirement.action?.command;
+  return (
+    <button
+      type="button"
+      className="outlined"
+      onClick={() => {
+        prepare(
+          command?.startsWith("/") === true ? command : undefined,
+          requirementTopic(requirement),
+        );
+      }}
+    >
+      Ask the agent
+    </button>
+  );
+}
+
 /** What to do now, and the buttons for what the board can do by itself. */
 function Actions({ requirement, onReopen }: Props): ReactElement {
   const { id, phase, note, action } = requirement;
@@ -113,6 +135,7 @@ function Actions({ requirement, onReopen }: Props): ReactElement {
             Reopen
           </button>
         )}
+        <AskAgent {...requirement} />
       </div>
     </div>
   );

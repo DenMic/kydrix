@@ -126,7 +126,7 @@ export function AddNote({ notes, onChange }: Props): ReactElement {
     onChange((layout) => ({ ...layout, notes: [...layout.notes, note] }));
   };
   return (
-    <button type="button" className="outlined add-note" onClick={add}>
+    <button type="button" className="outlined" onClick={add}>
       Add note
     </button>
   );

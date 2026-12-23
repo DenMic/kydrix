@@ -10,7 +10,20 @@ export type Drop = {
   readonly index: number;
 };
 
-export type Dragged = Move & { readonly id: string; readonly over: Phase | undefined };
+/** Where the card was in the window when the drag started. */
+type Place = Pick<DOMRect, "left" | "top" | "width" | "height">;
+
+export type Dragged = Move & {
+  readonly place: Place;
+  readonly id: string;
+  readonly over: Phase | undefined;
+};
+
+/** The chat as a place for the cards. */
+export type ChatTarget = {
+  readonly onOver: (id: string | undefined) => void;
+  readonly onDrop: (id: string) => void;
+};
 
 export type CardDrag = {
   readonly dragged: Dragged | undefined;
@@ -36,25 +49,33 @@ function indexIn(column: HTMLElement | undefined, id: string, y: number): number
   }).length;
 }
 
+const isOverChat = ({ clientX, clientY }: PointerEvent): boolean =>
+  document.elementFromPoint(clientX, clientY)?.closest("[data-chat]") != null;
+
 /** Drags the cards of the board with the mouse, and says where they are dropped. */
-export function useCardDrag(onDrop: (drop: Drop) => void): CardDrag {
+export function useCardDrag(onDrop: (drop: Drop) => void, chat: ChatTarget): CardDrag {
   const [dragged, setDragged] = useState<Dragged>();
   const isEnding = useRef(false);
-  const start = (id: string, { button, clientX, clientY }: ReactPointerEvent): void => {
+  const start = (id: string, event: ReactPointerEvent): void => {
+    const { button, clientX, clientY, currentTarget } = event;
     if (button !== 0) return;
+    const place = currentTarget.getBoundingClientRect();
     trackPointer(
       { clientX, clientY },
       {
         onMove: (move, event) => {
-          setDragged({ ...move, id, over: phaseOf(columnAt(event)) });
+          chat.onOver(isOverChat(event) ? id : undefined);
+          setDragged({ ...move, id, place, over: phaseOf(columnAt(event)) });
         },
         onEnd: (move, event) => {
           setDragged(undefined);
+          chat.onOver(undefined);
           if (move === undefined || !(event instanceof PointerEvent)) return;
           isEnding.current = true;
           setTimeout(() => {
             isEnding.current = false;
           });
+          if (isOverChat(event)) chat.onDrop(id);
           const column = columnAt(event);
           const phase = phaseOf(column);
           if (phase === undefined) return;

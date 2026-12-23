@@ -1,7 +1,9 @@
 import type { Problem } from "@kydrix/core";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import type { Chat } from "../agent/chat.js";
 import type { Board, BoardMessage } from "../board.js";
+import { EMPTY_CHAT } from "./use-chat.js";
 
 export type Connection = {
   /** The last board received. It stays on screen when something goes wrong. */
@@ -24,8 +26,9 @@ function update(hasMoves: boolean, change: () => void): void {
 }
 
 /** Follows the project through the server of `kydrix ui`. */
-export function useBoard(token: string): Connection {
+export function useBoard(token: string): readonly [Connection, Chat] {
   const [connection, setConnection] = useState<Connection>({ isConnected: true });
+  const [chat, setChat] = useState(EMPTY_CHAT);
   useEffect(() => {
     const source = new EventSource(`./project/board?token=${encodeURIComponent(token)}`);
     let latest: Board | undefined;
@@ -44,6 +47,9 @@ export function useBoard(token: string): Connection {
         setConnection({ board, isConnected: true });
       });
     };
+    source.addEventListener("chat", ({ data }: MessageEvent<string>) => {
+      setChat(JSON.parse(data) as Chat);
+    });
     // The browser tries again by itself, unless the server refused the token.
     source.onerror = () => {
       setConnection((before) => ({ ...before, isConnected: false }));
@@ -52,5 +58,5 @@ export function useBoard(token: string): Connection {
       source.close();
     };
   }, [token]);
-  return connection;
+  return [connection, chat];
 }

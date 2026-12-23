@@ -1,10 +1,12 @@
 import type { ReactElement } from "react";
 import type { Board, BoardPhase, BoardRequirement } from "../board.js";
+import { requirementTopic } from "./chat-context.js";
 import { arrange } from "./layout.js";
 import { PHASE_TEXTS } from "./phases.js";
 import { RequirementCard } from "./requirement-card.js";
 import { StatusDot } from "./status-dot.js";
 import { useCardDrag, type CardDrag, type Drop } from "./use-card-drag.js";
+import { useChat } from "./use-chat.js";
 import { useCommands } from "./use-commands.js";
 
 function summary({ phase, isRunning }: BoardPhase, own: readonly BoardRequirement[]): string {
@@ -77,7 +79,14 @@ function PhaseColumn({ column, own, drag, selected, onOpen }: ColumnProps): Reac
 
 /** The four phases side by side, each with the requirements that are in it now. */
 export function PhasesView({ board, order, onDrop, ...others }: Props): ReactElement {
-  const drag = useCardDrag(onDrop);
+  const { hold, prepare } = useChat();
+  const drag = useCardDrag(onDrop, {
+    onOver: hold,
+    onDrop: (id) => {
+      const requirement = board.requirements.find((own) => own.id === id);
+      if (requirement !== undefined) prepare(undefined, requirementTopic(requirement));
+    },
+  });
   return (
     <div className="phases">
       {board.phases.map((column) => {

@@ -1,0 +1,469 @@
+.chat {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(var(--chat-width), 60%);
+  container-type: inline-size;
+  border-left: 1px solid var(--line);
+  background: var(--raised);
+}
+
+/* Wider than the line it covers, so it is easy to catch. */
+.chat-edge {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.chat-edge::after {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: 3px;
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--muted);
+  content: "";
+}
+
+.chat-edge:is(:hover, :active, :focus-visible)::after {
+  background: var(--accent);
+}
+
+.chat-strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  writing-mode: vertical-rl;
+}
+
+.chat-strip.is-working {
+  background: color-mix(in srgb, var(--accent) 14%, var(--raised));
+}
+
+.chat-strip.is-waiting {
+  background: color-mix(in srgb, var(--yellow) 22%, var(--raised));
+}
+
+.is-target {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.chat header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat h2 {
+  font-size: 14px;
+}
+
+.chat header .outlined {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.chat select {
+  min-width: 0;
+  max-width: 104px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: inherit;
+  font: inherit;
+}
+
+.chat header .outlined,
+.chat header select {
+  font-size: 13px;
+}
+
+.chat header > :nth-child(3) {
+  margin-left: auto;
+}
+
+.entries {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px;
+  overflow: auto;
+}
+
+.entries > * {
+  flex: none;
+}
+
+.from-person,
+.from-agent {
+  overflow-wrap: anywhere;
+}
+
+.from-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-end;
+  gap: 6px;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--pressed);
+  white-space: pre-wrap;
+}
+
+.from-person p {
+  flex-basis: 100%;
+}
+
+.from-person .topic {
+  background: var(--raised);
+}
+
+.from-agent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.from-agent ul,
+.from-agent ol {
+  padding-left: 20px;
+  list-style: revert;
+}
+
+.from-agent :is(h1, h2, h3) {
+  margin: 0;
+  font: 600 15px/1.4 var(--body);
+}
+
+.from-agent a {
+  color: var(--accent);
+}
+
+.from-agent pre,
+.permission pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--ground);
+  font: 12px/1.5 var(--mono);
+}
+
+.permission pre {
+  max-height: 220px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.from-agent table {
+  display: block;
+  overflow: auto;
+  border-spacing: 0;
+}
+
+.from-agent :is(td, th) {
+  padding: 4px 10px 4px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.chat-step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.step-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-step .dot {
+  width: 9px;
+  height: 9px;
+}
+
+.chat-step + .chat-step {
+  margin-top: -6px;
+}
+
+.permission {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+}
+
+.permission strong {
+  font-size: 15px;
+}
+
+.permission > .outlined {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 12px;
+  text-align: left;
+}
+
+.chat-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.agent-state {
+  color: var(--muted);
+}
+
+/* Beside the buttons there is no room for it in a narrow chat, where the box below says the same. */
+@container (max-width: 459px) {
+  .chat header .agent-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.agent-state.is-working {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.agent-state.is-waiting {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.activity {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--raised));
+}
+
+.activity.is-waiting {
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 16%, var(--raised));
+}
+
+.activity > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.activity-text {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.elapsed {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.pulse i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.is-waiting .pulse i {
+  background: var(--yellow);
+}
+
+.is-working .pulse i {
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.pulse i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pulse i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.chat-step.is-running .dot {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Without movement, the color, the words and the time still say it. */
+@media (prefers-reduced-motion: reduce) {
+  .is-working .pulse i,
+  .chat-step.is-running .dot {
+    animation: none;
+  }
+}
+
+.drop-hint {
+  flex: none;
+  margin: 0 18px 14px;
+  padding: 14px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.composer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-commands,
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chat-commands button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--pressed);
+  font: 11.5px var(--mono);
+}
+
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ground);
+}
+
+/* The outline goes around the whole field. */
+.message:has(textarea:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+
+.message textarea:focus-visible {
+  outline: none;
+}
+
+.topics {
+  flex-basis: 100%;
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: var(--pressed);
+  font: 12px var(--mono);
+}
+
+.topic button {
+  width: 26px;
+  height: 26px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.message textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 180px;
+  padding: 9px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.can-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/*
+ * The board and the details need 1328px beside the chat. With less the details go over the board:
+ * the large factor turns any missing pixel into their whole width.
+ */
+.details {
+  position: relative;
+  z-index: 3;
+  margin-left: calc(-1 * clamp(0px, (1328px + min(var(--chat-width), 60%) - 100%) * 1000, 460px));
+  box-shadow: var(--shadow);
+}

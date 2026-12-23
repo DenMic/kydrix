@@ -8,6 +8,7 @@ import { Refusal } from "./refusal.js";
 import { RequirementsView } from "./requirements-view.js";
 import type { View } from "./top-bar.js";
 import type { Drop } from "./use-card-drag.js";
+import { useChat } from "./use-chat.js";
 import { useLayout, type ChangeLayout } from "./use-layout.js";
 
 type Props = {
@@ -55,11 +56,23 @@ function useDrop(
 /** The part of the page a person can arrange: the cards, by hand, and the notes. */
 export function Canvas({ board, view, selected, onOpen, onReopen }: Props): ReactElement {
   const [layout, changeLayout] = useLayout(board.project);
+  const { prepare } = useChat();
   const { refused, onDrop, forget } = useDrop({ board, onReopen }, changeLayout);
   return (
     <div className="board">
       <NextStep board={board} onOpen={onOpen}>
-        {view === "phases" && <AddNote notes={layout.notes} onChange={changeLayout} />}
+        <div className="buttons add">
+          <button
+            type="button"
+            className="outlined"
+            onClick={() => {
+              prepare("/kydrix-new-requirement");
+            }}
+          >
+            New requirement
+          </button>
+          {view === "phases" && <AddNote notes={layout.notes} onChange={changeLayout} />}
+        </div>
       </NextStep>
       {refused !== undefined && <Refusal requirement={refused} onOpen={onOpen} onClose={forget} />}
       {view === "requirements" ? (
