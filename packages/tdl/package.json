@@ -1,6 +1,6 @@
 {
   "name": "@kydrix/tdl",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Tokenizer, parser, AST and validator for .tdl lexical tests.",
   "license": "MIT",
   "repository": {
