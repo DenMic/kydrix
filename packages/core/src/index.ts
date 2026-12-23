@@ -18,8 +18,10 @@ export {
   formatTimestamp,
   parseEventLine,
   readEvents,
+  readRecentEvents,
   type EventLogContent,
   type EventLogOptions,
+  type RecentEvents,
 } from "./event-log.js";
 export {
   EVENT_VERSION,
@@ -42,7 +44,7 @@ export {
   type TestResult,
 } from "./identifiers.js";
 export { projectFiles } from "./project-files.js";
-export { ifExists } from "./file-system.js";
+export { ifExists, retryTransient } from "./file-system.js";
 export {
   reportSchema,
   worstResult,

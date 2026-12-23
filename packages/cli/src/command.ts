@@ -11,6 +11,8 @@ export type CommandContext = {
   readonly newRunId: () => string;
   /** Everything on the standard input. Only the hooks read it. */
   readonly readInput: () => Promise<string>;
+  /** Shows a line at once. Only for commands that keep running: the others return their lines. */
+  readonly print: (line: string) => void;
 };
 
 export type CommandResult = {

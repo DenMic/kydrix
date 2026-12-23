@@ -8,6 +8,9 @@ const { exitCode, stdout, stderr } = await main(process.argv.slice(2), {
   now: () => new Date(),
   newRunId: () => `r_${randomBytes(4).toString("hex")}`,
   readInput: () => (process.stdin.isTTY ? Promise.resolve("") : text(process.stdin)),
+  print: (line) => {
+    process.stdout.write(`${line}\n`);
+  },
 });
 process.stdout.write(stdout);
 process.stderr.write(stderr);

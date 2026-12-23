@@ -7,7 +7,7 @@
     "noEmit": true,
     "allowJs": true
   },
-  "include": ["*.config.ts", "*.config.js", "tests", "e2e"],
+  "include": ["*.config.ts", "*.config.js", "packages/ui/vite.config.ts", "tests", "e2e"],
   "references": [
     {
       "path": "packages/core"

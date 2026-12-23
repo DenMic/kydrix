@@ -21,6 +21,7 @@ async function run(args: string): Promise<Envelope> {
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
     readInput: () => Promise.resolve(""),
+    print: () => undefined,
   });
   return JSON.parse(stdout) as Envelope;
 }

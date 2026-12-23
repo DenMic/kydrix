@@ -72,7 +72,7 @@ Quoted terms that are not input values must exist in the project lexicon. In the
 | `kydrix build`          | builds the app and checks requirements and lexicon                  |
 | `kydrix verify`         | runs the tests and writes the report                                |
 | `kydrix report`         | opens the report with the coverage matrix                           |
-| `kydrix ui`             | opens the visual suite                                              |
+| `kydrix ui`             | opens the board of the project in the browser                       |
 
 ## AI agent kit
 
@@ -85,7 +85,14 @@ Details are in [docs/agent-kit.md](docs/agent-kit.md).
 
 ## Visual suite
 
-`kydrix ui` opens a whiteboard that shows phases, ongoing steps and results in real time. It reads `.kydrix/state.json` and `.kydrix/events.log`.
+`kydrix ui` opens a board in the browser, with the four phases and the requirements in each one. It follows the project in real time, while the AI works in Claude Code or you run commands in the terminal.
+
+- A colored shape shows the status: green is passed, yellow is in progress or waiting for you, red is to fix, grey is not started.
+- **Next step** says what to do now and with which command.
+- Open a requirement to read its criteria and its tests, with the sentence that failed and the screenshot.
+- **History** lists what happened, the most recent first.
+
+The board only reads: it changes nothing in the project. It is visible only from your computer. Use `--port` to choose the port and `--no-open` to not open the browser.
 
 ## Development
 

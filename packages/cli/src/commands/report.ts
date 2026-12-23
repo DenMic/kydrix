@@ -1,19 +1,7 @@
-import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { ifExists, projectFiles, readState, reportSchema } from "@kydrix/core";
 import { EXIT, stopped, type Command, type CommandResult } from "../command.js";
-
-/** Opens the page with the default browser. The path is printed too, if nothing happens. */
-function openPage(path: string): void {
-  const [program, args] =
-    process.platform === "win32"
-      ? ["explorer.exe", [path]]
-      : [process.platform === "darwin" ? "open" : "xdg-open", [path]];
-  const child = spawn(program, args, { detached: true, stdio: "ignore" });
-  // A computer without a desktop has no such program, and the printed path is enough.
-  child.once("error", () => undefined);
-  child.unref();
-}
+import { openPage } from "../open-page.js";
 
 async function showReport(dir: string, isForPrograms: boolean): Promise<CommandResult> {
   const state = await readState(dir);

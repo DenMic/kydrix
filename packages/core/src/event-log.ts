@@ -135,3 +135,35 @@ export async function readEvents(projectDir: string): Promise<EventLogContent> {
     problems: results.flatMap((result) => (result.ok ? [] : [result.problem])),
   };
 }
+
+export type RecentEvents = {
+  /** The oldest first. */
+  readonly events: readonly KydrixEvent[];
+  readonly damagedLines: number;
+};
+
+const RECENT_BYTES = 512 * 1024;
+
+/** Reads only the end of the log, for programs that read it again at every change. */
+export async function readRecentEvents(
+  projectDir: string,
+  maxBytes: number = RECENT_BYTES,
+): Promise<RecentEvents> {
+  const path = projectFiles(projectDir).events;
+  const file = await ifExists(retryTransient(() => open(path, "r")));
+  if (file === undefined) return { events: [], damagedLines: 0 };
+  try {
+    const { size } = await file.stat();
+    const length = Math.min(size, maxBytes);
+    const buffer = Buffer.alloc(length);
+    await file.read(buffer, 0, length, size - length);
+    const lines = buffer.toString("utf8").split("\n");
+    // The first line can be cut in half, and the last one can still be on its way.
+    const complete = lines.slice(length < size ? 1 : 0, -1).filter((line) => line !== "");
+    const parsed = complete.map((line) => parseJson(line, eventSchema));
+    const events = parsed.flatMap((result) => (result.ok ? [result.value] : []));
+    return { events, damagedLines: parsed.length - events.length };
+  } finally {
+    await file.close();
+  }
+}

@@ -48,6 +48,7 @@ function guard(input: object, cwd = dir): Promise<Output> {
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
     readInput: () => Promise.resolve(JSON.stringify({ cwd, ...input })),
+    print: () => undefined,
   });
 }
 
@@ -317,6 +318,7 @@ describe("when the guard cannot decide", () => {
       now: () => new Date("2026-12-20T10:00:00Z"),
       newRunId: () => "r_test",
       readInput: () => Promise.resolve(JSON.stringify(context)),
+      print: () => undefined,
     });
     expect(exitCode).toBe(0);
   });

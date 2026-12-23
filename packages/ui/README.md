@@ -2,7 +2,7 @@
 
 Part of [Kydrix](https://www.npmjs.com/package/kydrix): the visual suite.
 
-A placeholder for the visual suite that will show the phases of a project. It does nothing yet.
+The board that `kydrix ui` opens in the browser: phases, requirements, tests and history of a project, in real time. It only reads the project.
 
 You do not need to install this package: `kydrix` installs it. Start with:
 

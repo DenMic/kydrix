@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { appendEvent, formatTimestamp, readEvents } from "./event-log.js";
+import { appendEvent, formatTimestamp, readEvents, readRecentEvents } from "./event-log.js";
 import { timestampSchema } from "./identifiers.js";
 import type { EventInput } from "./event-schema.js";
 
@@ -79,3 +79,20 @@ test("processes that write together never lose, repeat or mix events", async () 
   const expected = Array.from({ length: processes * eventsEach }, (_, index) => index + 1);
   expect(events.map(({ seq }) => seq)).toEqual(expected);
 }, 30_000);
+
+test("the recent events are the last ones, without a line cut in half", async () => {
+  for (let round = 0; round < 5; round += 1) await appendEvent(projectDir, EVENT);
+  const lineLength = (await readFile(logPath())).length / 5;
+  const recent = await readRecentEvents(projectDir, Math.floor(lineLength * 2.5));
+  expect(recent.events.map(({ seq }) => seq)).toEqual([4, 5]);
+  expect(recent.damagedLines).toBe(0);
+});
+
+test("the recent events count the damaged lines and wait for an incomplete one", async () => {
+  expect(await readRecentEvents(projectDir)).toEqual({ events: [], damagedLines: 0 });
+  await appendEvent(projectDir, EVENT);
+  await appendFile(logPath(), 'damaged\n{"v":1,"seq":2,"ty');
+  const { events, damagedLines } = await readRecentEvents(projectDir);
+  expect(events).toHaveLength(1);
+  expect(damagedLines).toBe(1);
+});
