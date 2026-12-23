@@ -88,11 +88,14 @@ Details are in [docs/agent-kit.md](docs/agent-kit.md).
 `kydrix ui` opens a board in the browser, with the four phases and the requirements in each one. It follows the project in real time, while the AI works in Claude Code or you run commands in the terminal.
 
 - A colored shape shows the status: green is passed, yellow is in progress or waiting for you, red is to fix, grey is not started.
-- **Next step** says what to do now and with which command.
+- **Next step** says what to do now, and runs the gate when it is time.
 - Open a requirement to read its criteria and its tests, with the sentence that failed and the screenshot.
 - **History** lists what happened, the most recent first.
+- Drag a card to an earlier phase to reopen it: the board asks first, and it always goes back to Documentation. A card never goes forward by hand, because only a green gate can move it. Drop it there and the board says what is missing.
+- Read a requirement or its tests, then confirm them with **I read it, confirm**.
+- Drag the cards of a phase to put them in order, and use **Add note** for your own reminders. Both stay in your browser, and the project does not know them.
 
-The board only reads: it changes nothing in the project. It is visible only from your computer. Use `--port` to choose the port and `--no-open` to not open the browser.
+The board changes the project only by running the same commands you use in the terminal. It is visible only from your computer. Each project has its own address, so the browser finds its notes again. Use `--port` to choose the port and `--no-open` to not open the browser.
 
 ## Development
 

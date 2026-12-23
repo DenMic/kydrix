@@ -114,6 +114,11 @@ describe("the color of a requirement", () => {
   });
 });
 
+test("in development the gate can always be tried, because the code could be ready", () => {
+  expect(only({ phase: 3 }).action?.args).toEqual(["verify"]);
+  expect(only({ phase: 3, result: "red" }).action?.args).toEqual(["verify"]);
+});
+
 test("a phase has the worst color of its requirements, or grey without any", () => {
   const { phases } = toBoard(input({ phase: 3, result: "red" }));
   expect(phases.map(({ status }) => status)).toEqual(["grey", "grey", "red", "grey"]);
@@ -121,8 +126,9 @@ test("a phase has the worst color of its requirements, or grey without any", () 
 
 test("a requirement written but unknown to the state starts in phase 1", () => {
   const empty = stateSchema.parse({ version: 1, phase: 1, requirements: {} });
-  const board = toBoard({ ...input(), state: empty });
+  const board = toBoard({ ...input(), state: empty, current: undefined });
   expect(board.requirements).toMatchObject([{ id: ID, phase: 1, title: "Sending a message" }]);
+  expect(board.current).toBe(ID);
 });
 
 test("a retired requirement is not on the board", () => {

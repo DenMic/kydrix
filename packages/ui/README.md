@@ -2,7 +2,7 @@
 
 Part of [Kydrix](https://www.npmjs.com/package/kydrix): the visual suite.
 
-The board that `kydrix ui` opens in the browser: phases, requirements, tests and history of a project, in real time. It only reads the project.
+The board that `kydrix ui` opens in the browser: phases, requirements, tests and history of a project, in real time. It changes the project only through the commands of the CLI.
 
 You do not need to install this package: `kydrix` installs it. Start with:
 

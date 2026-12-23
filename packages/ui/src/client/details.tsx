@@ -2,7 +2,9 @@ import { useEffect, useState, type ReactElement } from "react";
 import type { BoardRequirement, HistoryEntry } from "../board.js";
 import { CommandLine } from "./command-line.js";
 import { HistoryLine } from "./history.js";
+import { isConfirmation } from "./next-action-control.js";
 import { PHASE_TEXTS } from "./phases.js";
+import { RunButton } from "./run-button.js";
 import { StatusDot } from "./status-dot.js";
 import { TestCard } from "./test-card.js";
 
@@ -13,6 +15,7 @@ type Props = {
   readonly requirement: BoardRequirement;
   readonly history: readonly HistoryEntry[];
   readonly token: string;
+  readonly onReopen: (id: string) => void;
   readonly onClose: () => void;
 };
 
@@ -70,7 +73,9 @@ function TabContent({
 function useEscape(onEscape: () => void): void {
   useEffect(() => {
     const listen = ({ key }: KeyboardEvent): void => {
-      if (key === "Escape") onEscape();
+      // A dialog over the board closes first.
+      const isCovered = document.querySelector("dialog[open]") !== null;
+      if (key === "Escape" && !isCovered) onEscape();
     };
     window.addEventListener("keydown", listen);
     return () => {
@@ -79,11 +84,51 @@ function useEscape(onEscape: () => void): void {
   }, [onEscape]);
 }
 
+/** What to do now, and the buttons for what the board can do by itself. */
+function Actions({ requirement, onReopen }: Props): ReactElement {
+  const { id, phase, note, action } = requirement;
+  const args = action?.args;
+  return (
+    <div className="next-action">
+      <strong>{action?.text ?? note}</strong>
+      {action !== undefined && <CommandLine command={action.command} />}
+      <div className="buttons">
+        {action !== undefined && args !== undefined && (
+          <RunButton args={args}>
+            {!isConfirmation(action)
+              ? `Run kydrix ${args.join(" ")}`
+              : args.length > 2
+                ? "I read them, confirm"
+                : "I read it, confirm"}
+          </RunButton>
+        )}
+        {phase > 1 && (
+          <button
+            type="button"
+            className="outlined"
+            onClick={() => {
+              onReopen(id);
+            }}
+          >
+            Reopen
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The text to confirm comes first, then the tests as soon as there are some. */
+function firstTab({ id, phase, action, tests }: BoardRequirement): Tab {
+  const isToRead = action?.args?.includes(id) === true && isConfirmation(action);
+  return phase > 1 && tests.length > 0 && !isToRead ? "Tests" : "Summary";
+}
+
 /** Everything about one requirement, beside the board. */
 export function Details(props: Props): ReactElement {
   const { requirement, onClose } = props;
-  const { id, title, phase, status, note, action, tests } = requirement;
-  const [tab, setTab] = useState<Tab>(phase > 1 && tests.length > 0 ? "Tests" : "Summary");
+  const { id, title, phase, status } = requirement;
+  const [tab, setTab] = useState(() => firstTab(requirement));
   useEscape(onClose);
   return (
     <aside className="details" aria-label={title}>
@@ -96,10 +141,7 @@ export function Details(props: Props): ReactElement {
         </button>
       </div>
       <h2>{title}</h2>
-      <div className="next-action">
-        <strong>{action?.text ?? note}</strong>
-        {action !== undefined && <CommandLine command={action.command} />}
-      </div>
+      <Actions {...props} />
       <div className="segments" role="group" aria-label="Details">
         {TABS.map((name) => (
           <button

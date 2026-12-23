@@ -194,3 +194,66 @@
   border-radius: 14px;
   background: var(--raised);
 }
+
+.is-calm {
+  border-color: var(--line);
+}
+
+.notice > .outlined,
+.notice > .buttons {
+  margin-left: auto;
+}
+
+.problems {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.problems p {
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+dialog {
+  width: 480px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+dialog::backdrop {
+  background: #0009;
+}
+
+dialog h2 {
+  font-size: 20px;
+}
+
+dialog code {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ground);
+}
+
+dialog .buttons {
+  justify-content: flex-end;
+}

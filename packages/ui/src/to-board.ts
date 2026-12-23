@@ -155,6 +155,8 @@ export function toBoard(input: BoardInput): Board {
   const ids = [...new Set([...active, ...Object.keys(state.requirements)])].toSorted();
   const requirements = ids.map((id) => toRequirement(id, input));
   const gate = runningGate(input);
+  // The state does not know yet a requirement that was only written.
+  const next = current ?? requirements.find(({ status }) => status !== "green")?.id;
   const phases = PHASES.map((phase): BoardPhase => {
     const own = requirements.filter((requirement) => requirement.phase === phase);
     const isRunning = gate !== undefined && GATE_PHASES[gate] === phase;
@@ -166,6 +168,6 @@ export function toBoard(input: BoardInput): Board {
     requirements,
     history: toHistory(events, requirements),
     damagedLines,
-    ...(current === undefined ? {} : { current }),
+    ...(next === undefined ? {} : { current: next }),
   };
 }

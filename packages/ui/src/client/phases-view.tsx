@@ -1,36 +1,11 @@
 import type { ReactElement } from "react";
 import type { Board, BoardPhase, BoardRequirement } from "../board.js";
+import { arrange } from "./layout.js";
 import { PHASE_TEXTS } from "./phases.js";
+import { RequirementCard } from "./requirement-card.js";
 import { StatusDot } from "./status-dot.js";
-
-type CardProps = {
-  readonly requirement: BoardRequirement;
-  readonly isSelected: boolean;
-  readonly onOpen: (id: string) => void;
-};
-
-function RequirementCard({ requirement, isSelected, onOpen }: CardProps): ReactElement {
-  const { id, title, status, note, isAgentWorking } = requirement;
-  const state = isAgentWorking ? " is-working" : isSelected ? " is-selected" : "";
-  return (
-    <button
-      type="button"
-      className={`card${state}`}
-      // Each card keeps its name while it travels from one phase to another.
-      style={{ viewTransitionName: id }}
-      onClick={() => {
-        onOpen(id);
-      }}
-    >
-      <span className="card-id">
-        <StatusDot status={status} />
-        {id}
-      </span>
-      <span className="card-title">{title}</span>
-      <span className="muted">{isAgentWorking ? "The agent is working on it" : note}</span>
-    </button>
-  );
-}
+import { useCardDrag, type CardDrag, type Drop } from "./use-card-drag.js";
+import { useCommands } from "./use-commands.js";
 
 function summary({ phase, isRunning }: BoardPhase, own: readonly BoardRequirement[]): string {
   if (isRunning) return "Checking the gate…";
@@ -47,42 +22,74 @@ function summary({ phase, isRunning }: BoardPhase, own: readonly BoardRequiremen
 
 type Props = {
   readonly board: Board;
+  /** The order a person gave to the cards. */
+  readonly order: readonly string[];
   readonly selected: string | undefined;
   readonly onOpen: (id: string) => void;
+  readonly onDrop: (drop: Drop) => void;
 };
 
+type ColumnProps = Omit<Props, "board" | "order" | "onDrop"> & {
+  readonly column: BoardPhase;
+  readonly own: readonly BoardRequirement[];
+  readonly drag: CardDrag;
+};
+
+function PhaseColumn({ column, own, drag, selected, onOpen }: ColumnProps): ReactElement {
+  const { phase, status, isRunning } = column;
+  const { name, about, gate, args } = PHASE_TEXTS[phase];
+  const { running, run } = useCommands();
+  const state = drag.dragged?.over === phase ? " is-over" : isRunning ? " is-working" : "";
+  return (
+    <section className={`phase${state}`} aria-label={name} data-phase={phase}>
+      <h2>
+        <StatusDot status={isRunning ? "yellow" : status} isAlone />
+        {name}
+      </h2>
+      <p className="muted">{about}</p>
+      <p className="phase-summary">{summary(column, own)}</p>
+      <div className="cards">
+        {own.map((requirement) => (
+          <RequirementCard
+            key={requirement.id}
+            requirement={requirement}
+            isSelected={requirement.id === selected}
+            drag={drag}
+            onOpen={onOpen}
+          />
+        ))}
+      </div>
+      {args === undefined ? (
+        <code className="gate">{gate}</code>
+      ) : (
+        <button
+          type="button"
+          className="gate"
+          disabled={running !== undefined}
+          onClick={() => void run(args)}
+        >
+          Run <code>{gate}</code>
+        </button>
+      )}
+    </section>
+  );
+}
+
 /** The four phases side by side, each with the requirements that are in it now. */
-export function PhasesView({ board, selected, onOpen }: Props): ReactElement {
+export function PhasesView({ board, order, onDrop, ...others }: Props): ReactElement {
+  const drag = useCardDrag(onDrop);
   return (
     <div className="phases">
       {board.phases.map((column) => {
-        const { phase, status, isRunning } = column;
-        const { name, about, gate } = PHASE_TEXTS[phase];
-        const own = board.requirements.filter((requirement) => requirement.phase === phase);
+        const own = board.requirements.filter(({ phase }) => phase === column.phase);
         return (
-          <section
-            key={phase}
-            className={`phase${isRunning ? " is-working" : ""}`}
-            aria-label={name}
-          >
-            <h2>
-              <StatusDot status={isRunning ? "yellow" : status} isAlone />
-              {name}
-            </h2>
-            <p className="muted">{about}</p>
-            <p className="phase-summary">{summary(column, own)}</p>
-            <div className="cards">
-              {own.map((requirement) => (
-                <RequirementCard
-                  key={requirement.id}
-                  requirement={requirement}
-                  isSelected={requirement.id === selected}
-                  onOpen={onOpen}
-                />
-              ))}
-            </div>
-            <code className="gate">{gate}</code>
-          </section>
+          <PhaseColumn
+            key={column.phase}
+            column={column}
+            own={arrange(own, order)}
+            drag={drag}
+            {...others}
+          />
         );
       })}
     </div>
