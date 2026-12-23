@@ -1,56 +1,42 @@
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { once } from "node:events";
-import { existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { card, drag, phase, startBoard, type StartedBoard } from "./board.js";
 import { BIN, copyExample, removeCopy, replaceIn } from "./example.js";
 
 const ID = "REQ-CONT-01";
 let project: string;
-let server: ChildProcess;
+let board: StartedBoard;
 let url: string;
-
-/** Starts the board and waits for the address it prints. */
-async function startBoard(): Promise<void> {
-  const child = spawn(process.execPath, [BIN, "ui", "--port", "0", "--no-open"], {
-    cwd: project,
-    stdio: ["ignore", "pipe", "inherit"],
-  });
-  server = child;
-  const [output] = (await once(child.stdout, "data")) as [Buffer];
-  url = /http:\S+/.exec(output.toString())?.[0] ?? "";
-}
 
 const kydrix = (...args: string[]): number | null =>
   spawnSync(process.execPath, [BIN, ...args], { cwd: project }).status;
 
 test.beforeEach(async () => {
   project = copyExample();
-  await startBoard();
+  board = await startBoard(project);
+  ({ url } = board);
 });
 test.afterEach(async () => {
-  if (server.exitCode === null && server.signalCode === null) {
-    server.kill();
-    await once(server, "exit");
-  }
+  await board.stop();
   removeCopy(project);
 });
 
 test("the board follows the project and writes nothing by itself", async ({ page }) => {
   await page.goto(url);
-  const phase = (name: string) => page.getByRole("region", { name });
-  const card = { name: /Sending a message/ };
-  await expect(phase("Verification").getByRole("button", card)).toContainText("3 of 3 tests green");
+  const title = /Sending a message/;
+  await expect(card(phase(page, "Verification"), title)).toContainText("3 of 3 tests green");
   await expect(page.getByText("Everything is verified.")).toBeVisible();
   expect(existsSync(join(project, ".kydrix/events.log"))).toBe(false);
 
   expect(kydrix("reopen", ID)).toBe(0);
-  await expect(phase("Documentation").getByRole("button", card)).toBeVisible();
-  await expect(phase("Verification").getByRole("button", card)).toHaveCount(0);
+  await expect(card(phase(page, "Documentation"), title)).toBeVisible();
+  await expect(card(phase(page, "Verification"), title)).toHaveCount(0);
   await expect(page.getByRole("contentinfo")).toContainText(`${ID} moved to Documentation`);
 
   replaceIn(join(project, "docs/requirements/REQ-CONT.md"), "Sending a message", "Writing to us");
-  const changed = phase("Documentation").getByRole("button", { name: /Writing to us/ });
+  const changed = card(phase(page, "Documentation"), /Writing to us/);
   await expect(changed).toContainText("Changed, to confirm again");
   await changed.click();
   const details = page.getByRole("complementary", { name: "Writing to us" });
@@ -86,20 +72,9 @@ test("without the token the page shows nothing of the project", async ({ page })
   await expect(page.getByText("Sending a message")).toHaveCount(0);
 });
 
-const phase = (page: Page, name: string): Locator => page.getByRole("region", { name });
-const card = (place: Locator, name: RegExp): Locator => place.getByRole("button", { name });
-
-/** With the mouse, to the top of the target: its bottom could be out of the window. */
-async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
-  await from.hover();
-  await page.mouse.down();
-  const box = await to.boundingBox();
-  if (box === null) throw new Error("There is nothing to drop on.");
-  await page.mouse.move(box.x + box.width / 2, box.y + 4, { steps: 8 });
-  await page.mouse.up();
-}
-
 test("a card goes back only after a confirmation, and never forward", async ({ page }) => {
+  // At the end it runs all the browsers of `kydrix verify`.
+  test.setTimeout(120_000);
   await page.goto(url);
   const title = /Sending a message/;
   const verified = card(phase(page, "Verification"), title);
@@ -175,4 +150,26 @@ test("the order of the cards and the notes stay in the browser", async ({ page }
   expect(await note.boundingBox()).toEqual(after);
   await page.getByRole("button", { name: "Delete" }).click();
   await expect(note).toHaveCount(0);
+});
+
+test("every requirement of a phase can be reached, and its gate stays in view", async ({
+  page,
+}) => {
+  const file = join(project, "docs/requirements/REQ-CONT.md");
+  const [before = "", requirement = ""] = readFileSync(file, "utf8").split(/(?=^## REQ-CONT-01)/m);
+  const others = Array.from({ length: 12 }, (_, index) =>
+    requirement.replace(ID, `REQ-CONT-${String(index + 2).padStart(2, "0")}`),
+  );
+  writeFileSync(file, [before, requirement, ...others].join("\n"));
+  await page.goto(url);
+  const documentation = phase(page, "Documentation");
+  const cards = documentation.locator("[data-card]");
+  await expect(cards).toHaveCount(12);
+  await expect(documentation.getByRole("button", { name: /Run/ })).toBeInViewport();
+  await expect(cards.last()).not.toBeInViewport();
+  await cards.last().click();
+  await expect(cards.last()).toBeInViewport();
+  await expect(page.getByRole("complementary", { name: "Sending a message" })).toContainText(
+    "REQ-CONT-13",
+  );
 });

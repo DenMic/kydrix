@@ -95,7 +95,18 @@ Details are in [docs/agent-kit.md](docs/agent-kit.md).
 - Read a requirement or its tests, then confirm them with **I read it, confirm**.
 - Drag the cards of a phase to put them in order, and use **Add note** for your own reminders. Both stay in your browser, and the project does not know them.
 
-The board changes the project only by running the same commands you use in the terminal. It is visible only from your computer. Each project has its own address, so the browser finds its notes again. Use `--port` to choose the port and `--no-open` to not open the browser.
+### Chat with the agent
+
+The chat beside the board works with the [Claude Code](https://code.claude.com) installed on your computer, with the account you already use there. Kydrix has no keys to set and never sees your login. The messages count towards the limits of your Claude plan, as in the terminal.
+
+- Drag the left edge of the chat to make it wider or narrower. **»** hides it, and the strip that stays says when the agent works or waits for you.
+- Write what you want, or pick a command such as `/kydrix-next`. **Stop** interrupts the agent, and the next message goes on from there.
+- Drag a card or a test to the chat to talk about it. **Ask the agent** in an open requirement does the same, and a red test has **Ask the agent to fix it**.
+- When the agent needs a permission, the chat shows what it wants to do and waits for you. Only you can confirm a requirement or a test.
+- **Edit files without asking me each time** lets the agent write the files without a question for each one. The rules of the phases still apply.
+- The conversations stay on your computer, in `node_modules/.cache/kydrix/`. The chat goes on from the last one, and **Older chats** has the others.
+
+The board changes the project only by running the same commands you use in the terminal, or through the agent. It is visible only from your computer. Each project has its own address, so the browser finds its notes again. Use `--port` to choose the port and `--no-open` to not open the browser.
 
 ## Development
 

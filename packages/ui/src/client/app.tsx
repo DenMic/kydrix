@@ -1,12 +1,15 @@
 import { useCallback, useState, type ReactElement } from "react";
 import type { Board, BoardRequirement } from "../board.js";
 import { Canvas } from "./canvas.js";
+import { ChatPanel } from "./chat-panel.js";
 import { CommandResult } from "./command-result.js";
 import { Details } from "./details.js";
 import { History } from "./history.js";
+import { MainArea } from "./main-area.js";
 import { ReopenDialog } from "./reopen-dialog.js";
 import { TopBar, type View } from "./top-bar.js";
 import { useBoard, type Connection } from "./use-board.js";
+import { ChatContext, useChatControls } from "./use-chat.js";
 import { CommandsContext, useCommandRunner } from "./use-commands.js";
 
 function Notice({ problem, isConnected }: Connection): ReactElement | null {
@@ -56,7 +59,7 @@ function Screen({ board, connection, token }: ScreenProps): ReactElement {
       <TopBar project={board.project} view={view} onView={setView} />
       <Notice {...connection} />
       <CommandResult />
-      <main>
+      <MainArea>
         <Canvas
           board={board}
           view={view}
@@ -74,7 +77,8 @@ function Screen({ board, connection, token }: ScreenProps): ReactElement {
             onClose={close}
           />
         )}
-      </main>
+        <ChatPanel board={board} onOpen={open} />
+      </MainArea>
       <History history={board.history} damagedLines={board.damagedLines} />
       <ReopenDialog requirement={toReopen} onClose={stopAsking} />
     </div>
@@ -83,13 +87,16 @@ function Screen({ board, connection, token }: ScreenProps): ReactElement {
 
 /** Shows the last board received, or why there is none. */
 export function App({ token }: { readonly token: string }): ReactElement {
-  const connection = useBoard(token);
+  const [connection, chat] = useBoard(token);
   const commands = useCommandRunner(token);
+  const controls = useChatControls(token, chat);
   const { board } = connection;
   if (board === undefined) return <Notice {...connection} />;
   return (
     <CommandsContext value={commands}>
-      <Screen board={board} connection={connection} token={token} />
+      <ChatContext value={controls}>
+        <Screen board={board} connection={connection} token={token} />
+      </ChatContext>
     </CommandsContext>
   );
 }

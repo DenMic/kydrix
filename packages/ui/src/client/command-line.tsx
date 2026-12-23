@@ -1,9 +1,11 @@
+import { useChat } from "./use-chat.js";
 import { useEffect, useState, type ReactElement } from "react";
 
 const COPIED_MS = 2000;
 
-/** A command to run elsewhere, in the terminal or in the chat of the agent. */
+/** A command to copy in the terminal, or to send to the agent when it is one of its own. */
 export function CommandLine({ command }: { readonly command: string }): ReactElement {
+  const { prepare } = useChat();
   const [isCopied, setIsCopied] = useState(false);
   useEffect(() => {
     if (!isCopied) return undefined;
@@ -24,6 +26,17 @@ export function CommandLine({ command }: { readonly command: string }): ReactEle
       <button type="button" onClick={() => void copy()} aria-label={`Copy ${command}`}>
         {isCopied ? "Copied" : "Copy"}
       </button>
+      {command.startsWith("/") && (
+        <button
+          type="button"
+          aria-label={`Write ${command} in the chat`}
+          onClick={() => {
+            prepare(command);
+          }}
+        >
+          To the chat
+        </button>
+      )}
     </span>
   );
 }

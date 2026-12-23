@@ -1,4 +1,5 @@
 import type { ServerResponse } from "node:http";
+import type { Chat } from "./agent/chat.js";
 import type { BoardMessage } from "./board.js";
 import { projectSignature } from "./project-signature.js";
 
@@ -28,6 +29,7 @@ export class BoardStream {
   #timer: NodeJS.Timeout | undefined;
   #signature: string | undefined;
   #latest: string | undefined;
+  #chat: string | undefined;
 
   constructor(source: BoardSource) {
     this.#source = source;
@@ -38,11 +40,18 @@ export class BoardStream {
     response.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
     response.flushHeaders();
     if (this.#latest !== undefined) response.write(this.#latest);
+    if (this.#chat !== undefined) response.write(this.#chat);
     this.#pages.add(response);
     response.once("close", () => this.#pages.delete(response));
     if (this.#isPolling) return;
     this.#isPolling = true;
     void this.#poll();
+  }
+
+  /** Sends the chat on the same connection, because a browser opens only a few of them. */
+  sendChat(chat: Chat): void {
+    this.#chat = `event: chat\ndata: ${JSON.stringify(chat)}\n\n`;
+    for (const page of this.#pages) page.write(this.#chat);
   }
 
   close(): void {

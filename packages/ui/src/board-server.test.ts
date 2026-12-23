@@ -58,8 +58,13 @@ async function openStream(): Promise<() => Promise<BoardMessage>> {
   if (body === null) throw new Error("The stream is empty.");
   const reader = body.pipeThrough(new TextDecoderStream()).getReader();
   return async () => {
-    const { value = "" } = await reader.read();
-    return JSON.parse(value.replace(/^data: /, "")) as BoardMessage;
+    for (;;) {
+      const { value = "" } = await reader.read();
+      // The chat travels on the same stream, as another event.
+      const message = value.split("\n\n").find((event) => event.startsWith("data: "));
+      if (message !== undefined) return JSON.parse(message.slice(6)) as BoardMessage;
+      if (value === "") throw new Error("The stream has ended.");
+    }
   };
 }
 
@@ -101,6 +106,28 @@ test("an unexpected error reaches the page, which recovers by itself", async () 
   expect(await next()).toMatchObject({ kind: "problem", problem: { message: "The disk is full" } });
   hasError = false;
   expect(await next()).toMatchObject({ kind: "board" });
+});
+
+test("the agent can ask for a permission and do nothing else", async () => {
+  const ask = (authorization: string): Promise<Response> =>
+    fetch(`${origin}/agent/permissions`, {
+      method: "POST",
+      headers: { authorization },
+      body: "{}",
+    });
+  expect((await ask("")).status).toBe(403);
+  // The token of the board belongs to the person.
+  expect((await ask(`Bearer ${TOKEN}`)).status).toBe(403);
+});
+
+test("the chat needs the token, and refuses what it does not know", async () => {
+  const send = (body: string, token = TOKEN): Promise<Response> =>
+    fetch(`${origin}/project/chat?token=${token}`, { method: "POST", body });
+  expect((await send('{"type":"stop"}', "wrong")).status).toBe(403);
+  expect((await send('{"type":"unknown"}')).status).toBe(400);
+  expect((await send("not JSON")).status).toBe(400);
+  expect((await send('{"type":"answer","id":"none","isAllowed":true}')).status).toBe(409);
+  expect((await send('{"type":"stop"}')).status).toBe(204);
 });
 
 test("runs only the commands of the board, and only with the token", async () => {

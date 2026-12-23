@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  min-width: 1024px;
+  min-width: 1200px;
 }
 
 .top-bar {
@@ -49,12 +49,18 @@ main {
 }
 
 .board {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
   padding: 24px;
   overflow: auto;
   background-image: radial-gradient(var(--grid) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+.board > * {
+  flex-shrink: 0;
 }
 
 .next-step {
@@ -73,9 +79,11 @@ main {
 
 .phases {
   display: grid;
-  grid-template-columns: repeat(4, minmax(200px, 1fr));
-  gap: 44px;
-  min-height: min(560px, calc(100vh - 234px));
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 36px;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
 }
 
 .phase {
@@ -83,6 +91,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-height: 0;
   padding: 18px 16px 16px;
   border: 1.5px solid var(--line);
   border-radius: 20px;
@@ -98,14 +107,14 @@ main {
 }
 
 .phase:not(:last-child)::before {
-  right: -38px;
-  width: 30px;
+  right: -30px;
+  width: 22px;
   border-top: 1.75px solid var(--muted);
 }
 
 .phase:not(:last-child)::after {
   top: 23px;
-  right: -38px;
+  right: -30px;
   width: 9px;
   height: 9px;
   border: solid var(--muted);
@@ -131,6 +140,16 @@ main {
   flex: 1;
   flex-direction: column;
   gap: 12px;
+  min-height: 0;
+  /* Room for the outline of the cards, which would be cut. */
+  margin: 0 -10px;
+  padding: 4px 10px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.cards > * {
+  flex: none;
 }
 
 .card {
@@ -174,7 +193,7 @@ main {
 
 /* Under the pointer, but it lets the pointer see the phase below. */
 .is-dragged {
-  position: relative;
+  position: fixed;
   z-index: 2;
   border-color: var(--accent);
   box-shadow: var(--shadow);
@@ -186,7 +205,7 @@ main {
   border-color: var(--accent);
 }
 
-.is-working {
+:is(.card, .phase).is-working {
   border-color: var(--accent);
   animation: working 1.8s ease-in-out infinite;
 }
@@ -219,15 +238,20 @@ button.gate:hover:enabled {
   border-color: var(--accent);
 }
 
+/* As high as the window, so the gates stay in view and each phase scrolls its own cards. */
 .canvas {
   position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 420px;
 }
 
 .board > .notice {
   margin: 0 0 22px;
 }
 
-.add-note {
+.add {
   margin-left: auto;
 }
 
@@ -324,7 +348,7 @@ button.gate:hover:enabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .is-working {
+  :is(.card, .phase).is-working {
     animation: none;
   }
 }
