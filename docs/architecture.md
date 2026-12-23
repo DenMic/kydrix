@@ -42,8 +42,11 @@ Each subcommand is a module in `packages/cli/src/commands/` with a `run` functio
 - Exit codes: 0 success, 1 red gate or failed tests, 2 blocked action, 3 usage or configuration error, 4 project busy, 5 internal error.
 - `kydrix verify` starts Playwright in a process of its own. That process sends its progress to the CLI, the only one that writes events, state and report. The generated specs are in `.kydrix/cache/spec/` and contain only data.
 - `kydrix dev` and `kydrix build` start the React Router installed in the project, in a process of its own. `dev` does not lock the project, so other commands can run meanwhile. The Vite plugin tells it the address of the server, and stops the server when its parent ends.
+- `kydrix ui` serves the board on `127.0.0.1` until it is stopped. It writes nothing in the project, not even events, so it does not lock it. `packages/ui` turns the files of the project into one `Board`, and the server sends it whole at every change. The rules for the colors are in `judge-requirement.ts`. The address contains a random token, so other sites open in the browser cannot read the project.
 - `kydrix hook` is the exception: its output follows the protocol of Claude Code. The rules of the guard are in `packages/cli/src/hooks/`.
 - `kydrix init` copies `packages/cli/templates/`, `workflow/` always and `app/` only for a new project, and the kit in `packages/agent-kit/templates/`. It never overwrites a file. A leading underscore in a template name becomes a dot, because npm does not publish every dotfile.
+
+The page of `kydrix ui` is the only code built by Vite: `pnpm build` compiles all packages, then builds the page in `packages/ui/dist/app/`. React and the fonts end up in that folder, so users install nothing more.
 
 To try the CLI from this repository, run `pnpm build` and then `node packages/kydrix/dist/bin.js`.
 

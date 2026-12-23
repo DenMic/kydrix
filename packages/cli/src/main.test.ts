@@ -21,6 +21,7 @@ const run = (args: string, folder = "."): Promise<Output> =>
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
     readInput: () => Promise.resolve(""),
+    print: () => undefined,
   });
 
 async function errorCode(args: string, folder?: string): Promise<[number, string | undefined]> {
@@ -48,12 +49,17 @@ describe("command line", () => {
     expect((await run("--version")).stdout).toMatch(/^\d+\.\d+\.\d+/);
   });
 
-  test.each(["deploy", "status --fast", "status extra", "init", "init My_Site", "init ../up"])(
-    "`kydrix %s` is a usage error",
-    async (args) => {
-      expect(await errorCode(args)).toEqual([3, "USAGE_INVALID"]);
-    },
-  );
+  test.each([
+    "deploy",
+    "status --fast",
+    "status extra",
+    "init",
+    "init My_Site",
+    "init ../up",
+    "ui --port abc",
+  ])("`kydrix %s` is a usage error", async (args) => {
+    expect(await errorCode(args)).toEqual([3, "USAGE_INVALID"]);
+  });
 
   test("errors for people go to stderr, with the action to take", async () => {
     const { stdout, stderr } = await run("status");

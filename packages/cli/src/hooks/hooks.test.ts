@@ -39,6 +39,7 @@ function hook(name: string, input: string | object): Promise<Output> {
     now: () => new Date("2026-12-20T10:00:00Z"),
     newRunId: () => "r_test",
     readInput: () => Promise.resolve(json),
+    print: () => undefined,
   });
 }
 

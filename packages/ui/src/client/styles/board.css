@@ -1,0 +1,222 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 1024px;
+}
+
+.top-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar h1 {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-bar .segments {
+  flex: none;
+}
+
+.legend {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.board {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  overflow: auto;
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-bottom: 22px;
+}
+
+.next-step strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(200px, 1fr));
+  gap: 44px;
+  min-height: min(560px, calc(100% - 66px));
+}
+
+.phase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: var(--raised);
+}
+
+/* The arrow to the next phase. */
+.phase:not(:last-child)::before,
+.phase:not(:last-child)::after {
+  position: absolute;
+  top: 27px;
+  content: "";
+}
+
+.phase:not(:last-child)::before {
+  right: -38px;
+  width: 30px;
+  border-top: 1.75px solid var(--muted);
+}
+
+.phase:not(:last-child)::after {
+  top: 23px;
+  right: -38px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--muted);
+  border-width: 1.75px 1.75px 0 0;
+  transform: rotate(45deg);
+}
+
+.phase h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+
+.phase-summary {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.cards {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground);
+  font-weight: 400;
+  text-align: left;
+}
+
+.card:hover,
+.is-selected {
+  border-color: var(--accent);
+}
+
+.card .card-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.is-working {
+  border-color: var(--accent);
+  animation: working 1.8s ease-in-out infinite;
+}
+
+@keyframes working {
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+}
+
+.gate {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.requirements {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  border-spacing: 0;
+  background: var(--raised);
+  text-align: left;
+}
+
+.requirements th,
+.requirements td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.requirements thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.requirements tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.requirements button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-working {
+    animation: none;
+  }
+}

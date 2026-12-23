@@ -8,6 +8,7 @@ import { initCommand } from "./commands/init.js";
 import { reportCommand } from "./commands/report.js";
 import { reopenCommand } from "./commands/reopen.js";
 import { statusCommand } from "./commands/status.js";
+import { uiCommand } from "./commands/ui.js";
 import { verifyCommand } from "./commands/verify.js";
 import { testsCheckCommand } from "./commands/tests-check.js";
 import { HOOK_USAGE, runHook } from "./hooks/run-hook.js";
@@ -23,6 +24,7 @@ const COMMANDS: readonly Command[] = [
   buildCommand,
   verifyCommand,
   reportCommand,
+  uiCommand,
   confirmCommand,
   reopenCommand,
 ];
